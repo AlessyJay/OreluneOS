@@ -1,0 +1,4 @@
+# Only in the system on the USB stick, where nobody knows a password. The installer takes it away
+[Daemon]
+Autolock=false
+LockOnResume=false

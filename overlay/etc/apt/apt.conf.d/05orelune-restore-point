@@ -1,0 +1,2 @@
+// Before anything is installed, updated or removed. It must never keep an update from happening
+DPkg::Pre-Invoke { "[ ! -x /usr/lib/orelune/restore-point ] || /usr/lib/orelune/restore-point create update || true"; };

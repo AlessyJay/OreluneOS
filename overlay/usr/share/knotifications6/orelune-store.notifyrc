@@ -1,0 +1,12 @@
+[Global]
+IconName=org.orelune.store
+Comment=App Store
+Comment[th]=ร้านแอป
+Comment[ja]=アプリストア
+DesktopEntry=org.orelune.store
+
+[Event/updates]
+Name=Updates are ready
+Name[th]=มีอัปเดตพร้อมติดตั้ง
+Name[ja]=アップデートがあります
+Action=Popup

@@ -1,0 +1,21 @@
+---
+componentName: orelune
+windowExpanding: normal
+windowSize: 1000px,640px
+strings:
+    productName:         "@NAME@"
+    shortProductName:    "Orelune"
+    version:             "@VERSION@"
+    shortVersion:        "@VERSION@"
+    versionedName:       "@NAME@ @VERSION@"
+    shortVersionedName:  "@NAME@ @VERSION@"
+    bootloaderEntryName: "@NAME@"
+images:
+    productLogo:         "logo.svg"
+    productIcon:         "logo.svg"
+slideshow:               "show.qml"
+slideshowAPI:            2
+style:
+   SidebarBackground:    "#17181C"
+   SidebarText:          "#A4A7B2"
+   SidebarTextCurrent:   "#F0F1F5"

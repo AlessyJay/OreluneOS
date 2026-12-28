@@ -1,0 +1,4 @@
+out/
+docs/
+__pycache__/
+.playwright-mcp/

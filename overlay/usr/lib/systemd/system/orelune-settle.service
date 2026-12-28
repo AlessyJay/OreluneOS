@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the earlier state that was chosen in the start menu
+ConditionKernelCommandLine=orelune.restore
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/orelune/restore-point settle
+
+[Install]
+WantedBy=multi-user.target

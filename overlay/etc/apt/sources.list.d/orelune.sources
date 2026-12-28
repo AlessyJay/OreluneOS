@@ -1,0 +1,4 @@
+Types: deb
+URIs: @UPDATES@/@SUITE@
+Suites: ./
+Signed-By: /etc/apt/keyrings/orelune.asc

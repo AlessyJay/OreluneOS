@@ -1,0 +1,178 @@
+# What is installed in the image. Recommended packages are not pulled in, so everything wanted is named here.
+
+# Kernel, live session, boot (Ubuntu's signed shim, GRUB and kernel keep Secure Boot working)
+linux-generic
+initramfs-tools
+casper
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+grub-pc-bin
+os-prober
+efibootmgr
+
+# System
+apparmor
+thermald
+locales
+language-selector-common
+sudo
+polkitd
+dbus-user-session
+systemd-resolved
+unattended-upgrades
+ufw       # the firewall, switched on in build.sh
+plasma-firewall
+ubuntu-drivers-common
+software-properties-qt   # "Additional drivers", for NVIDIA
+pyqt6-dev-tools   # software-properties-qt crashes without it, but does not ask for it
+fwupd
+fprintd   # fingerprint readers
+libpam-fprintd
+bolt      # Thunderbolt
+xdg-utils # other apps open links and files with it
+desktop-file-utils   # without it Firefox opens Word files in Ark
+fwupd-signed
+secureboot-db
+power-profiles-daemon
+unzip
+7zip
+curl
+ca-certificates
+bash-completion
+nano
+
+# Network, Bluetooth, printing
+network-manager
+dnsmasq-base   # with iptables: sharing the connection as a Wi-Fi hotspot
+iptables
+netplan.io
+wpasupplicant
+wireless-regdb
+bluez
+cups
+cups-pk-helper
+avahi-daemon
+system-config-printer-common
+ipp-usb   # printers and scanners on USB that need no driver
+printer-driver-gutenprint
+printer-driver-hpcups
+printer-driver-brlaser
+printer-driver-splix
+openprinting-ppds
+sane-airscan
+modemmanager   # SIM cards and 4G/5G sticks
+usb-modeswitch
+mobile-broadband-provider-info
+
+# The App Store (src/store): Ubuntu's packages, and Flathub's apps in a sandbox of their own
+packagekit
+appstream
+apt-config-icons
+apt-config-icons-large
+flatpak   # its source: overlay/etc/flatpak/remotes.d
+steam-devices   # lets Steam and other games use controllers
+libappstreamqt3
+libflatpak0
+libpackagekitqt6-2
+
+# Sound and graphics
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+libspa-0.2-bluetooth
+rtkit
+alsa-ucm-conf
+alsa-utils
+firmware-sof-signed   # sound on most Intel laptops since 2019
+mesa-vulkan-drivers
+libgl1-mesa-dri
+va-driver-all
+xwayland
+
+# KDE Plasma
+plasma-desktop
+plasma-workspace
+plasma-session-wayland
+kwin-wayland
+sddm
+sddm-theme-breeze
+kde-config-sddm
+kde-config-screenlocker
+kde-config-gtk-style
+breeze-gtk-theme
+appmenu-gtk3-module   # menus of apps like LibreOffice in the top bar
+plasma-nm
+plasma-pa
+powerdevil
+bluedevil
+kscreen
+kinfocenter
+systemsettings
+plasma-systemmonitor
+kmenuedit
+libpam-kwallet5
+xdg-desktop-portal-gtk
+ffmpegthumbs
+kdegraphics-thumbnailers
+print-manager
+plasma-thunderbolt
+qt6-image-formats-plugins   # with libheif-plugin-libde265: iPhone photos (HEIC), WebP, TIFF
+libheif-plugin-libde265
+xdg-desktop-portal-kde
+kio-extras
+udisks2
+upower
+plymouth
+plymouth-theme-breeze
+plymouth-label
+
+# Apps
+dolphin
+firefox   # Mozilla's own package, see overlay/etc/apt/preferences.d
+konsole
+kate
+ark
+gwenview
+okular
+kcalc
+kde-spectacle
+haruna   # videos
+elisa    # music
+skanpage # scanner
+partitionmanager
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-kf6
+libreoffice-style-breeze
+
+# Screen reader
+orca
+speech-dispatcher
+speech-dispatcher-espeak-ng
+
+# Fonts for every script, with colour emoji
+fonts-noto-core
+fonts-noto-cjk
+fonts-noto-mono
+fonts-noto-color-emoji
+fonts-hack
+fonts-inter-variable       # the font of the desktop
+fonts-manrope              # the font of our name
+fonts-liberation          # the size of Arial, Times New Roman and Courier New, so Word files keep their layout
+fonts-crosextra-carlito   # Calibri
+fonts-crosextra-caladea   # Cambria
+
+# Installer (removed from the installed system by calamares' cleanup step)
+calamares
+calamares-settings-ubuntu-common
+rsync
+cryptsetup
+cryptsetup-initramfs
+btrfs-progs   # stays: restore points, overlay/usr/lib/orelune
+xfsprogs
+dosfstools
+exfatprogs
+ntfs-3g

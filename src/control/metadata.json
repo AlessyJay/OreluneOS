@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Name": "Control Center",
+        "Description": "Network, sound, brightness, look and security in one place",
+        "Icon": "orelune-settings-symbolic",
+        "Category": "System Information",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

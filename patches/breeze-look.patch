@@ -1,0 +1,158 @@
+diff -ru a/kdecoration/breeze.h b/kdecoration/breeze.h
+--- a/kdecoration/breeze.h	2026-12-28 00:00:00.000000000 +0000
++++ b/kdecoration/breeze.h	2026-12-28 00:00:00.000000000 +0000
+@@ -26,13 +26,13 @@
+ // kstyle/breezemetrics.h
+ // NOTE: this value is multiplied by settings()->smallSpacing()
+ // which is always 2 on wayland, but can be something else on X11
+-static constexpr qreal Frame_FrameRadius = 2.5;
++static constexpr qreal Frame_FrameRadius = 7;
+ 
+ //* titlebar metrics, in units of small spacing
+-static constexpr int TitleBar_TopMargin = 2;
+-static constexpr int TitleBar_BottomMargin = 2;
+-static constexpr int TitleBar_SideMargin = 2;
+-static constexpr int TitleBar_ButtonSpacing = 2;
++static constexpr int TitleBar_TopMargin = 4;
++static constexpr int TitleBar_BottomMargin = 4;
++static constexpr int TitleBar_SideMargin = 6;
++static constexpr int TitleBar_ButtonSpacing = 4;
+ 
+ // shadow dimensions (pixels)
+ static constexpr int Shadow_Overlap = 3;
+diff -ru a/kdecoration/breezebutton.cpp b/kdecoration/breezebutton.cpp
+--- a/kdecoration/breezebutton.cpp	2026-12-28 00:00:00.000000000 +0000
++++ b/kdecoration/breezebutton.cpp	2026-12-28 00:00:00.000000000 +0000
+@@ -176,26 +176,26 @@
+ 
+         switch (type()) {
+         case DecorationButtonType::Close: {
+-            painter->drawLine(QPointF(5, 5), QPointF(13, 13));
+-            painter->drawLine(13, 5, 5, 13);
++            painter->drawLine(QPointF(6, 6), QPointF(12, 12));
++            painter->drawLine(QPointF(12, 6), QPointF(6, 12));
+             break;
+         }
+ 
+         case DecorationButtonType::Maximize: {
+             if (isChecked()) {
+-                pen.setJoinStyle(Qt::RoundJoin);
+-                painter->setPen(pen);
+-
+-                painter->drawPolygon(QVector<QPointF>{QPointF(4, 9), QPointF(9, 4), QPointF(14, 9), QPointF(9, 14)});
++                // two corners pointing inwards: back to a smaller size
++                painter->drawPolyline(QVector<QPointF>{QPointF(10.2, 5), QPointF(10.2, 7.8), QPointF(13, 7.8)});
++                painter->drawPolyline(QVector<QPointF>{QPointF(7.8, 13), QPointF(7.8, 10.2), QPointF(5, 10.2)});
+ 
+             } else {
+-                painter->drawPolyline(QVector<QPointF>{QPointF(4, 11), QPointF(9, 6), QPointF(14, 11)});
++                painter->drawPolyline(QVector<QPointF>{QPointF(9.4, 5.6), QPointF(12.4, 5.6), QPointF(12.4, 8.6)});
++                painter->drawPolyline(QVector<QPointF>{QPointF(8.6, 12.4), QPointF(5.6, 12.4), QPointF(5.6, 9.4)});
+             }
+             break;
+         }
+ 
+         case DecorationButtonType::Minimize: {
+-            painter->drawPolyline(QVector<QPointF>{QPointF(4, 7), QPointF(9, 12), QPointF(14, 7)});
++            painter->drawLine(QPointF(5.6, 9), QPointF(12.4, 9));
+             break;
+         }
+ 
+@@ -304,12 +304,25 @@
+ }
+ 
+ //__________________________________________________________________
++bool Button::isWindowButton() const
++{
++    return type() == DecorationButtonType::Close || type() == DecorationButtonType::Maximize || type() == DecorationButtonType::Minimize;
++}
++
++//__________________________________________________________________
+ QColor Button::foregroundColor() const
+ {
+     auto d = qobject_cast<Decoration *>(decoration());
+     if (!d) {
+         return QColor();
+ 
++    } else if (isWindowButton()) {
++        // On the coloured disc white reads best, on the grey ones the colour of the title
++        if (type() == DecorationButtonType::Close && (isHovered() || isPressed() || d->window()->isActive())) {
++            return Qt::white;
++        }
++        return KColorUtils::mix(d->titleBarColor(), d->fontColor(), isHovered() || isPressed() ? 1 : 0.65);
++
+     } else if (isPressed()) {
+         return d->titleBarColor();
+ 
+@@ -343,7 +356,15 @@
+     auto c = d->window();
+     QColor redColor(c->color(ColorGroup::Warning, ColorRole::Foreground));
+ 
+-    if (isPressed()) {
++    if (isWindowButton()) {
++        const bool pointed = isHovered() || isPressed();
++        if (type() == DecorationButtonType::Close && (pointed || c->isActive())) {
++            const QColor rose(0xe0, 0x4f, 0x5f);
++            return isPressed() ? rose.darker(125) : isHovered() ? rose.darker(110) : rose;
++        }
++        return KColorUtils::mix(d->titleBarColor(), d->fontColor(), isPressed() ? 0.32 : isHovered() ? 0.24 : 0.12);
++
++    } else if (isPressed()) {
+         if (type() == DecorationButtonType::Close) {
+             return redColor.darker();
+         } else {
+diff -ru a/kdecoration/breezebutton.h b/kdecoration/breezebutton.h
+--- a/kdecoration/breezebutton.h	2026-12-28 00:00:00.000000000 +0000
++++ b/kdecoration/breezebutton.h	2026-12-28 00:00:00.000000000 +0000
+@@ -98,6 +98,7 @@
+     //*@name colors
+     //@{
+     QColor foregroundColor() const;
++    bool isWindowButton() const;
+     QColor backgroundColor() const;
+     //@}
+ 
+diff -ru a/kstyle/breezemetrics.h b/kstyle/breezemetrics.h
+--- a/kstyle/breezemetrics.h	2026-12-28 00:00:00.000000000 +0000
++++ b/kstyle/breezemetrics.h	2026-12-28 00:00:00.000000000 +0000
+@@ -39,7 +39,7 @@
+ 
+     // frames
+     static constexpr int Frame_FrameWidth = 2;
+-    static constexpr int Frame_FrameRadius = 5;
++    static constexpr int Frame_FrameRadius = 8;
+ 
+     // layout
+     static constexpr int Layout_TopLevelMarginWidth = 10;
+@@ -86,7 +86,7 @@
+     static constexpr int CheckBox_Size = 20;
+     static constexpr int CheckBox_FocusMarginWidth = 2;
+     static constexpr int CheckBox_ItemSpacing = 4;
+-    static constexpr int CheckBox_Radius = Frame_FrameRadius - 1;
++    static constexpr int CheckBox_Radius = 5;
+ 
+     // menubar items
+     static constexpr int MenuBarItem_MarginWidth = 10;
+diff -ru a/kstyle/breezestyle.cpp b/kstyle/breezestyle.cpp
+--- a/kstyle/breezestyle.cpp	2026-12-28 00:00:00.000000000 +0000
++++ b/kstyle/breezestyle.cpp	2026-12-28 00:00:00.000000000 +0000
+@@ -4738,8 +4738,17 @@
+         }
+     }
+ 
+-    // render
+-    _helper->renderSelection(painter, rect, color);
++    // render: rounded and a little apart from the edges, a row of several columns in one piece
++    const auto position = viewItemOption->viewItemPosition;
++    const bool goesOnLeft = position == QStyleOptionViewItem::Middle || position == QStyleOptionViewItem::End;
++    const bool goesOnRight = position == QStyleOptionViewItem::Middle || position == QStyleOptionViewItem::Beginning;
++    painter->save();
++    painter->setRenderHint(QPainter::Antialiasing);
++    painter->setClipRect(rect, Qt::IntersectClip);
++    painter->setPen(Qt::NoPen);
++    painter->setBrush(color);
++    painter->drawRoundedRect(QRectF(rect).adjusted(goesOnLeft ? -12 : 2, 1, goesOnRight ? 12 : -2, -1), 7, 7);
++    painter->restore();
+ 
+     return true;
+ }

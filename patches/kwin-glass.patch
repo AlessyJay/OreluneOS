@@ -1,0 +1,507 @@
+diff -ruN a/src/plugins/blur/CMakeLists.txt b/src/plugins/blur/CMakeLists.txt
+--- a/src/plugins/blur/CMakeLists.txt	2026-12-28 00:00:00.000000000 +0000
++++ b/src/plugins/blur/CMakeLists.txt	2026-12-28 00:00:00.000000000 +0000
+@@ -1,39 +1,21 @@
+-#######################################
+-# Effect
+-
+-set(blur_SOURCES
+-    blur.cpp
+-    blur.qrc
+-    main.cpp
+-)
+-
+-kconfig_add_kcfg_files(blur_SOURCES
+-    blurconfig.kcfgc
+-)
+-
+-kwin_add_builtin_effect(blur ${blur_SOURCES})
+-target_link_libraries(blur PRIVATE
+-    kwin
+-
+-    KF6::ConfigGui
+-
+-    KDecoration3::KDecoration
+-)
+-
+-#######################################
+-# Config
+-if (KWIN_BUILD_KCMS)
+-    set(kwin_blur_config_SRCS blur_config.cpp)
+-    ki18n_wrap_ui(kwin_blur_config_SRCS blur_config.ui)
+-    kconfig_add_kcfg_files(kwin_blur_config_SRCS blurconfig.kcfgc)
+-
+-    kwin_add_effect_config(kwin_blur_config ${kwin_blur_config_SRCS})
+-
+-    target_link_libraries(kwin_blur_config
+-        KF6::KCMUtils
+-        KF6::CoreAddons
+-        KF6::I18n
+-        Qt::DBus
+-        KWinEffectsInterface
+-    )
+-endif()
++# Built on its own against kwin-dev. KWin only loads it in exactly the version it was built for
++cmake_minimum_required(VERSION 3.28)
++project(orelune-glass)
++set(CMAKE_CXX_STANDARD 23)
++set(QT_MAJOR_VERSION 6)
++set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
++find_package(ECM REQUIRED NO_MODULE)
++set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
++find_package(Qt6 REQUIRED COMPONENTS Core DBus Gui Qml Quick Widgets)
++set(CMAKE_AUTOMOC ON)
++set(CMAKE_AUTORCC ON)
++include(KDECompilerSettings NO_POLICY_SCOPE)
++find_package(KF6 REQUIRED COMPONENTS Config CoreAddons WindowSystem)
++find_package(KDecoration3 REQUIRED)
++find_package(KWin REQUIRED COMPONENTS kwineffects)
++set(BUILD_SHARED_LIBS ON)
++kcoreaddons_add_plugin(orelune_glass SOURCES blur.cpp main.cpp blur.qrc INSTALL_NAMESPACE "kwin/effects/plugins")
++kconfig_add_kcfg_files(orelune_glass blurconfig.kcfgc)
++target_include_directories(orelune_glass PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
++set_target_properties(orelune_glass PROPERTIES PREFIX "")
++target_link_libraries(orelune_glass PRIVATE KWin::kwin KF6::ConfigGui KF6::CoreAddons KF6::WindowSystem KDecoration3::KDecoration)
+diff -ruN a/src/plugins/blur/blur.cpp b/src/plugins/blur/blur.cpp
+--- a/src/plugins/blur/blur.cpp	2026-12-28 00:00:00.000000000 +0000
++++ b/src/plugins/blur/blur.cpp	2026-12-28 00:00:00.000000000 +0000
+@@ -32,6 +32,7 @@
+ 
+ #include <QGuiApplication>
+ #include <QMatrix4x4>
++#include <QPalette>
+ #include <QScreen>
+ #include <QTime>
+ #include <QTimer>
+@@ -49,7 +50,6 @@
+ static void ensureResources()
+ {
+     // Must initialize resources manually because the effect is a static lib.
+-    Q_INIT_RESOURCE(blur);
+ }
+ 
+ namespace KWin
+@@ -97,8 +97,8 @@
+     ensureResources();
+ 
+     m_onscreenPass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
+-                                                                              QStringLiteral(":/effects/blur/shaders/vertex.vert"),
+-                                                                              QStringLiteral(":/effects/blur/shaders/onscreen.frag"));
++                                                                              QStringLiteral(":/effects/orelune_glass/shaders/vertex.vert"),
++                                                                              QStringLiteral(":/effects/orelune_glass/shaders/onscreen.frag"));
+     if (!m_onscreenPass.shader) {
+         qCWarning(KWIN_BLUR) << "Failed to load onscreen pass shader";
+         return;
+@@ -110,8 +110,8 @@
+     }
+ 
+     m_roundedOnscreenPass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
+-                                                                                     QStringLiteral(":/effects/blur/shaders/onscreen_rounded.vert"),
+-                                                                                     QStringLiteral(":/effects/blur/shaders/onscreen_rounded.frag"));
++                                                                                     QStringLiteral(":/effects/orelune_glass/shaders/onscreen_rounded.vert"),
++                                                                                     QStringLiteral(":/effects/orelune_glass/shaders/onscreen_rounded.frag"));
+     if (!m_roundedOnscreenPass.shader) {
+         qCWarning(KWIN_BLUR) << "Failed to load onscreen pass shader";
+         return;
+@@ -125,9 +125,26 @@
+         m_roundedOnscreenPass.opacityLocation = m_roundedOnscreenPass.shader->uniformLocation("opacity");
+     }
+ 
++    m_glassPass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
++                                                                           QStringLiteral(":/effects/orelune_glass/shaders/onscreen_rounded.vert"),
++                                                                           QStringLiteral(":/effects/orelune_glass/shaders/glass.frag"));
++    if (!m_glassPass.shader) {
++        qCWarning(KWIN_BLUR) << "Failed to load the glass shader";
++        return;
++    }
++    m_glassPass.mvpMatrixLocation = m_glassPass.shader->uniformLocation("modelViewProjectionMatrix");
++    m_glassPass.colorMatrixLocation = m_glassPass.shader->uniformLocation("colorMatrix");
++    m_glassPass.halfpixelLocation = m_glassPass.shader->uniformLocation("halfpixel");
++    m_glassPass.areaLocation = m_glassPass.shader->uniformLocation("area");
++    m_glassPass.boxLocation = m_glassPass.shader->uniformLocation("box");
++    m_glassPass.cornerRadiusLocation = m_glassPass.shader->uniformLocation("cornerRadius");
++    m_glassPass.opacityLocation = m_glassPass.shader->uniformLocation("opacity");
++    m_glassPass.pixelLocation = m_glassPass.shader->uniformLocation("pixel");
++    m_glassPass.nightLocation = m_glassPass.shader->uniformLocation("night");
++
+     m_downsamplePass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
+-                                                                                QStringLiteral(":/effects/blur/shaders/vertex.vert"),
+-                                                                                QStringLiteral(":/effects/blur/shaders/downsample.frag"));
++                                                                                QStringLiteral(":/effects/orelune_glass/shaders/vertex.vert"),
++                                                                                QStringLiteral(":/effects/orelune_glass/shaders/downsample.frag"));
+     if (!m_downsamplePass.shader) {
+         qCWarning(KWIN_BLUR) << "Failed to load downsampling pass shader";
+         return;
+@@ -138,8 +155,8 @@
+     }
+ 
+     m_upsamplePass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
+-                                                                              QStringLiteral(":/effects/blur/shaders/vertex.vert"),
+-                                                                              QStringLiteral(":/effects/blur/shaders/upsample.frag"));
++                                                                              QStringLiteral(":/effects/orelune_glass/shaders/vertex.vert"),
++                                                                              QStringLiteral(":/effects/orelune_glass/shaders/upsample.frag"));
+     if (!m_upsamplePass.shader) {
+         qCWarning(KWIN_BLUR) << "Failed to load upsampling pass shader";
+         return;
+@@ -150,8 +167,8 @@
+     }
+ 
+     m_noisePass.shader = ShaderManager::instance()->generateShaderFromFile(ShaderTrait::MapTexture,
+-                                                                           QStringLiteral(":/effects/blur/shaders/vertex.vert"),
+-                                                                           QStringLiteral(":/effects/blur/shaders/noise.frag"));
++                                                                           QStringLiteral(":/effects/orelune_glass/shaders/vertex.vert"),
++                                                                           QStringLiteral(":/effects/orelune_glass/shaders/noise.frag"));
+     if (!m_noisePass.shader) {
+         qCWarning(KWIN_BLUR) << "Failed to load noise pass shader";
+         return;
+@@ -600,6 +617,23 @@
+     return m_noisePass.noiseTexture.get();
+ }
+ 
++// The panes are the panels and pop-ups of the desktop. Their blur region is made of rows, so the first row
++// as wide as the whole tells where the round corner ends. 0: the bar along the edge of the screen, -1: not a pane
++static int paneRadius(EffectWindow *w, const Region &shape)
++{
++    if (w->isNormalWindow() || w->isDialog() || w->isDesktop()) {
++        return -1;
++    }
++    const QRect whole = shape.boundingRect();
++    for (const Rect &row : shape.rects()) {
++        if (row.width() == whole.width()) {
++            const int radius = row.y() - whole.y();
++            return radius * 2 <= whole.height() ? radius : -1;
++        }
++    }
++    return -1;
++}
++
+ void BlurEffect::blur(const RenderTarget &renderTarget, const RenderViewport &viewport, EffectWindow *w, int mask, const Region &deviceRegion, WindowPaintData &data)
+ {
+     auto it = m_windows.find(w);
+@@ -630,6 +664,11 @@
+         blurShape.translate(std::round(data.xTranslation()), std::round(data.yTranslation()));
+     }
+ 
++    const int radius = paneRadius(w, blurShape);
++    if (radius >= 0) {
++        blurShape = Region(Rect(blurShape.boundingRect())); // the shader rounds it, smoother than rows can
++    }
++
+     const QRect backgroundRect = blurShape.boundingRect();
+     const QRect scaledBackgroundRect = snapToPixelGrid(scaledRect(backgroundRect, viewport.scale()));
+     const QRect deviceBackgroundRect = snapToPixelGrid(viewport.mapToDeviceCoordinates(backgroundRect));
+@@ -857,7 +896,37 @@
+     const QMatrix4x4 &colorMatrix = blurInfo.colorMatrix ? *blurInfo.colorMatrix : m_colorMatrix;
+     const float modulation = opacity * opacity;
+ 
+-    if (const BorderRadius cornerRadius = w->window()->borderRadius(); !cornerRadius.isNull()) {
++    if (radius >= 0) {
++        ShaderManager::instance()->pushShader(m_glassPass.shader.get());
++
++        QMatrix4x4 projectionMatrix = viewport.projectionMatrix();
++        projectionMatrix.translate(scaledBackgroundRect.x(), scaledBackgroundRect.y());
++
++        GLFramebuffer::popFramebuffer();
++        const auto &read = renderInfo.framebuffers[1];
++        const QSizeF size = scaledBackgroundRect.size();
++
++        m_glassPass.shader->setUniform(m_glassPass.mvpMatrixLocation, projectionMatrix);
++        m_glassPass.shader->setUniform(m_glassPass.colorMatrixLocation, colorMatrix);
++        m_glassPass.shader->setUniform(m_glassPass.halfpixelLocation, QVector2D(0.5 / read->colorAttachment()->width(), 0.5 / read->colorAttachment()->height()));
++        m_glassPass.shader->setUniform(m_glassPass.areaLocation, QVector2D(size.width(), size.height()));
++        m_glassPass.shader->setUniform(m_glassPass.boxLocation, QVector4D(size.width() / 2, size.height() / 2, size.width() / 2, size.height() / 2));
++        const float corner = radius * viewport.scale();
++        m_glassPass.shader->setUniform(m_glassPass.cornerRadiusLocation, QVector4D(corner, corner, corner, corner));
++        m_glassPass.shader->setUniform(m_glassPass.opacityLocation, modulation);
++        m_glassPass.shader->setUniform(m_glassPass.pixelLocation, float(viewport.scale()));
++
++        m_glassPass.shader->setUniform(m_glassPass.nightLocation, QGuiApplication::palette().color(QPalette::Window).lightnessF() < 0.5 ? 1.0f : 0.0f);
++
++        read->colorAttachment()->bind();
++
++        glEnable(GL_BLEND);
++        glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
++        vbo->draw(GL_TRIANGLES, 6, vertexCount);
++        glDisable(GL_BLEND);
++
++        ShaderManager::instance()->popShader();
++    } else if (const BorderRadius cornerRadius = w->window()->borderRadius(); !cornerRadius.isNull()) {
+         ShaderManager::instance()->pushShader(m_roundedOnscreenPass.shader.get());
+ 
+         QMatrix4x4 projectionMatrix = viewport.projectionMatrix();
+diff -ruN a/src/plugins/blur/blur.h b/src/plugins/blur/blur.h
+--- a/src/plugins/blur/blur.h	2026-12-28 00:00:00.000000000 +0000
++++ b/src/plugins/blur/blur.h	2026-12-28 00:00:00.000000000 +0000
+@@ -124,6 +124,20 @@
+     {
+         std::unique_ptr<GLShader> shader;
+         int mvpMatrixLocation;
++        int colorMatrixLocation;
++        int halfpixelLocation;
++        int areaLocation;
++        int boxLocation;
++        int cornerRadiusLocation;
++        int opacityLocation;
++        int pixelLocation;
++        int nightLocation;
++    } m_glassPass;
++
++    struct
++    {
++        std::unique_ptr<GLShader> shader;
++        int mvpMatrixLocation;
+         int offsetLocation;
+         int halfpixelLocation;
+     } m_downsamplePass;
+diff -ruN a/src/plugins/blur/blur.qrc b/src/plugins/blur/blur.qrc
+--- a/src/plugins/blur/blur.qrc	2026-12-28 00:00:00.000000000 +0000
++++ b/src/plugins/blur/blur.qrc	2026-12-28 00:00:00.000000000 +0000
+@@ -1,7 +1,9 @@
+ <!DOCTYPE RCC><RCC version="1.0">
+-<qresource prefix="/effects/blur/">
++<qresource prefix="/effects/orelune_glass/">
+   <file>shaders/downsample.frag</file>
+   <file>shaders/downsample_core.frag</file>
++  <file>shaders/glass.frag</file>
++  <file>shaders/glass_core.frag</file>
+   <file>shaders/noise.frag</file>
+   <file>shaders/noise_core.frag</file>
+   <file>shaders/onscreen.frag</file>
+diff -ruN a/src/plugins/blur/main.cpp b/src/plugins/blur/main.cpp
+--- a/src/plugins/blur/main.cpp	2026-12-28 00:00:00.000000000 +0000
++++ b/src/plugins/blur/main.cpp	2026-12-28 00:00:00.000000000 +0000
+@@ -10,7 +10,7 @@
+ {
+ 
+ KWIN_EFFECT_FACTORY_SUPPORTED_ENABLED(BlurEffect,
+-                                      "metadata.json.stripped",
++                                      "metadata.json",
+                                       return BlurEffect::supported();
+                                       ,
+                                       return BlurEffect::enabledByDefault();)
+diff -ruN a/src/plugins/blur/metadata.json b/src/plugins/blur/metadata.json
+--- a/src/plugins/blur/metadata.json	2026-12-28 00:00:00.000000000 +0000
++++ b/src/plugins/blur/metadata.json	2026-12-28 00:00:00.000000000 +0000
+@@ -1,105 +1,4 @@
+ {
+-    "KPlugin": {
+-        "Category": "Appearance",
+-        "Description": "Blurs the background behind semi-transparent windows",
+-        "Description[ar]": "تغشي الخلفية خلف النوافذ شبه الشفافة",
+-        "Description[az]": "Yarımşəffaf pəncərələrin altındakı fonu yayğınlaşdırmaq",
+-        "Description[be]": "Размыццё фону за паўпразрыстымі вокнамі",
+-        "Description[bg]": "Размива фона зад полупрозрачни прозорци",
+-        "Description[ca@valencia]": "Difumina el fons de darrere de les finestres semitransparents",
+-        "Description[ca]": "Difumina el fons de darrere de les finestres semitransparents",
+-        "Description[cs]": "Rozostří pozadí poloprůhledných oken",
+-        "Description[da]": "Slører baggrunden bag semigennemsigtige vinduer",
+-        "Description[de]": "Verwischt den Hintergrund halbtransparenter Fenster",
+-        "Description[en_GB]": "Blurs the background behind semi-transparent windows",
+-        "Description[eo]": "Malklarigas la fonon malantaŭ duontravideblaj fenestroj",
+-        "Description[es]": "Difumina el fondo detrás de las ventanas semitransparentes",
+-        "Description[et]": "Poolläbipaistvate akende tausta hägustamine",
+-        "Description[eu]": "Leiho erdi-gardenen atzeko planoa lausotzen du",
+-        "Description[fi]": "Sumentaa taustan puoliksi läpikuultavien ikkunoiden takana",
+-        "Description[fr]": "Rend flou l'arrière-plan sous les fenêtres semi-transparentes",
+-        "Description[gl]": "Desenfoca o fondo tras das xanelas semitransparentes.",
+-        "Description[he]": "מטשטש את הרקע מאחורי חלונות שקופים למחצה",
+-        "Description[hu]": "Elmosódottá teszi a félig áttetsző ablakok hátterét",
+-        "Description[ia]": "Obscura le fundo detra fenestras semi-transparente",
+-        "Description[id]": "Memburamkan belakang latar-belakang jendela semi transparan",
+-        "Description[is]": "Setur bakgrunn undir hálfgagnsæjum gluggum í móðu",
+-        "Description[it]": "Sfoca lo sfondo dietro a finestre semitrasparenti",
+-        "Description[ja]": "半透明なウィンドウの背景をぼかします",
+-        "Description[ka]": "ნახევრადგამჭვირვალე ფანჯრებს მიღმა ფონის დაბინდვა",
+-        "Description[ko]": "반투명 창의 뒷배경을 흐리게 합니다",
+-        "Description[lt]": "Sulieja už pusiau permatomų langų esantį foną",
+-        "Description[lv]": "Aizmiglo fonu aiz puscaurspīdīgiem logiem",
+-        "Description[nb]": "Gjør bakgrunnen til halvgjennomsiktige vinduer uklar",
+-        "Description[nl]": "Vervaagt de achtergrond van halftransparante vensters",
+-        "Description[nn]": "Gjer bakgrunnen til halvgjennomsiktige vindauge uklar",
+-        "Description[pl]": "Rozmywa tło za półprzezroczystymi oknami",
+-        "Description[pt]": "Borra o fundo atrás das janelas semi-transparentes",
+-        "Description[pt_BR]": "Borra o plano de fundo por trás das janelas semitransparentes",
+-        "Description[ro]": "Încețoșează fundalul în spatele ferestrelor semi-transparente",
+-        "Description[ru]": "Размывание фона под полупрозрачными окнами",
+-        "Description[sa]": "अर्धपारदर्शकजालकस्य पृष्ठतः पृष्ठभूमिं धुन्धलं करोति",
+-        "Description[sk]": "Rozmaže pozadie za polopriehľadnými oknami",
+-        "Description[sl]": "Zabriše ozadje za polprosojnimi okni",
+-        "Description[sv]": "Gör bakgrunden bakom halvgenomskinliga fönster suddig",
+-        "Description[ta]": "ஒளிபுகும் சாளரங்களின் பின்புலத்தை மங்கலாக்கும்",
+-        "Description[tr]": "Yarısaydam pencerelerin ardını bulanıklaştırır",
+-        "Description[uk]": "Розмивання тла напівпрозорих вікон",
+-        "Description[vi]": "Làm mờ phần nền phía sau các cửa sổ bán trong suốt",
+-        "Description[zh_CN]": "对半透明窗口的背景进行虚化处理",
+-        "Description[zh_TW]": "模糊半透明視窗的背景",
+-        "EnabledByDefault": true,
+-        "License": "GPL",
+-        "Name": "Blur",
+-        "Name[ar]": "الغشاوة",
+-        "Name[az]": "Bulanıq",
+-        "Name[be]": "Размыццё",
+-        "Name[bg]": "Замъгляване",
+-        "Name[ca@valencia]": "Difuminat",
+-        "Name[ca]": "Difuminat",
+-        "Name[cs]": "Rozostření",
+-        "Name[da]": "Slør",
+-        "Name[de]": "Verwischen",
+-        "Name[en_GB]": "Blur",
+-        "Name[eo]": "Malklarigi",
+-        "Name[es]": "Desenfocar",
+-        "Name[et]": "Hägu",
+-        "Name[eu]": "Lausotu",
+-        "Name[fi]": "Sumennus",
+-        "Name[fr]": "Flou",
+-        "Name[gl]": "Desenfocar",
+-        "Name[he]": "טשטוש",
+-        "Name[hu]": "Elmosás",
+-        "Name[ia]": "Obscura (Blur)",
+-        "Name[id]": "Buram",
+-        "Name[is]": "Móða",
+-        "Name[it]": "Sfocatura",
+-        "Name[ja]": "ぼかし",
+-        "Name[ka]": "ბუნდოვნება",
+-        "Name[ko]": "흐리게",
+-        "Name[lt]": "Suliejimas",
+-        "Name[lv]": "Aizmiglot",
+-        "Name[nb]": "Uklar",
+-        "Name[nl]": "Vervagen",
+-        "Name[nn]": "Uklar",
+-        "Name[pl]": "Rozmycie",
+-        "Name[pt]": "BlueFish",
+-        "Name[pt_BR]": "Borrar",
+-        "Name[ro]": "Încețoșare",
+-        "Name[ru]": "Размытие",
+-        "Name[sa]": "धुन्धला",
+-        "Name[sk]": "Rozmazanie",
+-        "Name[sl]": "Zabriši",
+-        "Name[sv]": "Oskärpa",
+-        "Name[ta]": "மங்கலாக்கு",
+-        "Name[tr]": "Bulanıklaştır",
+-        "Name[uk]": "Розмиття",
+-        "Name[vi]": "Mờ",
+-        "Name[zh_CN]": "窗口背景虚化",
+-        "Name[zh_TW]": "模糊"
+-    },
+-    "X-KDE-ConfigModule": "kwin_blur_config",
+-    "org.kde.kwin.effect": {
+-        "enabledByDefaultMethod": true
+-    }
++    "KPlugin": { "Name": "Glass", "Description": "Shows panels and pop-ups as panes of glass", "Category": "Appearance", "License": "GPL", "EnabledByDefault": true },
++    "org.kde.kwin.effect": { "enabledByDefaultMethod": true }
+ }
+diff -ruN a/src/plugins/blur/shaders/glass.frag b/src/plugins/blur/shaders/glass.frag
+--- a/src/plugins/blur/shaders/glass.frag	1970-01-01 00:00:00.000000000 +0000
++++ b/src/plugins/blur/shaders/glass.frag	2026-12-28 00:00:00.000000000 +0000
+@@ -0,0 +1,34 @@
++#extension GL_OES_standard_derivatives : enable
++
++#include "sdf.glsl"
++
++uniform sampler2D texUnit;
++uniform mat4 colorMatrix;
++uniform float offset;
++uniform vec2 halfpixel;
++uniform vec4 box;
++uniform vec4 cornerRadius;
++uniform float opacity;
++
++varying vec2 uv;
++varying vec2 vertex;
++
++void main(void)
++{
++    vec4 sum = texture2D(texUnit, uv + vec2(-halfpixel.x * 2.0, 0.0) * offset);
++    sum += texture2D(texUnit, uv + vec2(-halfpixel.x, halfpixel.y) * offset) * 2.0;
++    sum += texture2D(texUnit, uv + vec2(0.0, halfpixel.y * 2.0) * offset);
++    sum += texture2D(texUnit, uv + vec2(halfpixel.x, halfpixel.y) * offset) * 2.0;
++    sum += texture2D(texUnit, uv + vec2(halfpixel.x * 2.0, 0.0) * offset);
++    sum += texture2D(texUnit, uv + vec2(halfpixel.x, -halfpixel.y) * offset) * 2.0;
++    sum += texture2D(texUnit, uv + vec2(0.0, -halfpixel.y * 2.0) * offset);
++    sum += texture2D(texUnit, uv + vec2(-halfpixel.x, -halfpixel.y) * offset) * 2.0;
++
++    vec4 fragColor = (sum / 12.0) * colorMatrix * opacity;
++
++    float f = sdfRoundedBox(vertex, box.xy, box.zw, cornerRadius);
++    float df = fwidth(f);
++    fragColor *= 1.0 - clamp(0.5 + f / df, 0.0, 1.0);
++
++    gl_FragColor = fragColor;
++}
+diff -ruN a/src/plugins/blur/shaders/glass_core.frag b/src/plugins/blur/shaders/glass_core.frag
+--- a/src/plugins/blur/shaders/glass_core.frag	1970-01-01 00:00:00.000000000 +0000
++++ b/src/plugins/blur/shaders/glass_core.frag	2026-12-28 00:00:00.000000000 +0000
+@@ -0,0 +1,73 @@
++#version 140
++
++#include "sdf.glsl"
++
++// What lies behind a panel, as seen through a pane of glass with rounded edges.
++// The method (bend by the slope of the edge, split the colours, light the rim) is the one of Cutefish's compositor.
++
++uniform sampler2D texUnit; // blurred, half size
++uniform mat4 colorMatrix;
++uniform vec2 halfpixel;
++uniform vec2 area;         // size of what texUnit shows, in device pixels
++uniform vec4 box;          // middle and half size of the pane
++uniform vec4 cornerRadius;
++uniform float opacity;
++uniform float night;       // 1 under light text, 0 under dark text
++uniform float pixel;       // one logical pixel in device pixels
++
++in vec2 uv;
++in vec2 vertex;
++
++out vec4 fragColor;
++
++const float BAND = 15.0;   // how wide the rounded edge is
++const float REACH = 34.0;  // how far it bends at the very edge
++const float SPLIT = 0.10;  // red and blue bend a little differently
++
++float edge(vec2 p) { return sdfRoundedBox(p, box.xy, box.zw, cornerRadius); }
++
++vec3 behind(vec2 p)
++{
++    vec2 at = clamp(vec2(p.x, area.y - p.y) / area, halfpixel, 1.0 - halfpixel);
++    return (texture(texUnit, at + halfpixel).rgb + texture(texUnit, at - halfpixel).rgb
++          + texture(texUnit, at + vec2(halfpixel.x, -halfpixel.y)).rgb + texture(texUnit, at + vec2(-halfpixel.x, halfpixel.y)).rgb) * 0.25;
++}
++
++void main(void)
++{
++    float f = edge(vertex);
++    vec2 slope = vec2(edge(vertex + vec2(1.0, 0.0)) - edge(vertex - vec2(1.0, 0.0)),
++                      edge(vertex + vec2(0.0, 1.0)) - edge(vertex - vec2(0.0, 1.0)));
++    vec2 outward = length(slope) > 0.001 ? normalize(slope) : vec2(0.0);
++
++    // A quarter circle: flat in the middle, steep at the edge. Small panes get a narrower edge.
++    float band = min(BAND * pixel, 0.5 * min(box.z, box.w));
++    float near = clamp(1.0 + f / band, 0.0, 1.0);
++    float bend = (1.0 - sqrt(1.0 - near * near)) * REACH * band / BAND;
++    float pane = step(0.5, cornerRadius.x); // the bar along the edge of the screen is flat
++    bend *= pane;
++
++    vec3 colour = behind(vertex - outward * bend);
++    if (bend > 0.5) {
++        colour.r = behind(vertex - outward * bend * (1.0 + SPLIT)).r;
++        colour.b = behind(vertex - outward * bend * (1.0 - SPLIT)).b;
++    }
++    colour = clamp((vec4(colour, 1.0) * colorMatrix).rgb, 0.0, 1.0);
++
++    // Text on the glass must stay readable whatever lies behind: never too bright under light text, never too dark under dark text
++    float bright = dot(colour, vec3(0.2126, 0.7152, 0.0722));
++    if (night > 0.5) {
++        colour *= 0.40 * (1.0 - exp(-bright / 0.40)) / max(bright, 0.001);
++    } else {
++        colour = 1.0 - (1.0 - colour) * 0.32 * (1.0 - exp(-(1.0 - bright) / 0.32)) / max(1.0 - bright, 0.001);
++    }
++
++    // Light from above on the left, and what comes out again on the other side
++    float facing = dot(outward, normalize(vec2(-0.45, -0.9)));
++    float lit = facing > 0.0 ? pow(facing, 1.6) : 0.55 * pow(-facing, 1.6);
++    float line = clamp(1.5 * pixel + f + 0.5, 0.0, 1.0);
++    float glow = near * near * near * 0.16;
++    colour = 1.0 - (1.0 - colour) * (1.0 - pane * lit * (0.62 * line + glow));
++
++    fragColor = vec4(colour, 1.0) * opacity * (1.0 - clamp(0.5 + f / max(fwidth(f), 0.001), 0.0, 1.0));
++}

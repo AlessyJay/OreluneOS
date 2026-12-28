@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for updates once a day
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=4min
+OnUnitActiveSec=1d
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,67 @@
+{
+"instead": {
+  "Adobe Photoshop": { "names": ["photoshop"], "apps": ["org.gimp.GIMP", "org.kde.krita", "io.github.ec_.Photopea"] },
+  "Adobe Illustrator": { "names": ["illustrator", "coreldraw", "corel draw"], "apps": ["org.inkscape.Inkscape"] },
+  "Adobe Lightroom": { "names": ["lightroom"], "apps": ["org.darktable.Darktable", "com.rawtherapee.RawTherapee", "org.kde.digikam"] },
+  "Adobe Premiere": { "names": ["premiere", "premiere pro", "final cut", "imovie", "windows movie maker", "movie maker", "capcut", "filmora", "sony vegas"], "apps": ["org.kde.kdenlive", "org.shotcut.Shotcut", "org.openshot.OpenShot"] },
+  "Adobe After Effects": { "names": ["after effects"], "apps": ["org.blender.Blender", "org.natron.Natron", "fr.natron.Natron", "org.kde.kdenlive"] },
+  "Adobe InDesign": { "names": ["indesign", "microsoft publisher", "ms publisher"], "apps": ["net.scribus.Scribus"] },
+  "Adobe Acrobat": { "names": ["acrobat", "adobe reader", "acrobat reader", "foxit"], "apps": ["org.kde.okular", "com.github.jeromerobert.pdfarranger", "com.github.xournalpp.xournalpp"] },
+  "Adobe Audition": { "names": ["audition", "garageband", "fl studio", "ableton", "cubase"], "apps": ["org.audacityteam.Audacity", "io.lmms.LMMS", "org.ardour.Ardour"] },
+  "Microsoft Office": { "names": ["ms office", "office 365", "microsoft 365"], "apps": ["org.libreoffice.LibreOffice", "org.onlyoffice.desktopeditors"] },
+  "Microsoft Word": { "names": ["ms word", "winword", "=word"], "apps": ["libreoffice-writer", "org.libreoffice.LibreOffice", "org.onlyoffice.desktopeditors"] },
+  "Microsoft Excel": { "names": ["excel", "ms excel"], "apps": ["libreoffice-calc", "org.libreoffice.LibreOffice", "org.onlyoffice.desktopeditors"] },
+  "Microsoft PowerPoint": { "names": ["powerpoint", "power point"], "apps": ["libreoffice-impress", "org.libreoffice.LibreOffice", "org.onlyoffice.desktopeditors"] },
+  "Microsoft Outlook": { "names": ["outlook"], "apps": ["org.mozilla.Thunderbird", "org.gnome.Evolution"] },
+  "Microsoft OneNote": { "names": ["onenote", "evernote", "notion"], "apps": ["net.cozic.joplin_desktop", "md.obsidian.Obsidian", "com.github.xournalpp.xournalpp"] },
+  "Microsoft Paint": { "names": ["ms paint", "mspaint", "paint.net", "paint net", "=paint"], "apps": ["org.kde.kolourpaint", "com.github.PintaProject.Pinta", "org.kde.krita"] },
+  "Microsoft Project": { "names": ["ms project"], "apps": ["com.projectlibre.ProjectLibre", "biz.ganttproject.GanttProject"] },
+  "Microsoft Visio": { "names": ["visio", "ms visio"], "apps": ["com.jgraph.drawio.desktop", "org.gnome.Dia"] },
+  "Visual Studio": { "names": [], "apps": ["com.visualstudio.code", "org.kde.kdevelop", "io.qt.QtCreator"] },
+  "Notepad++": { "names": ["notepad"], "apps": ["org.kde.kate", "com.github.dail8859.NotepadNext"] },
+  "WinRAR": { "names": ["winzip", "7-zip", "7zip"], "apps": ["org.kde.ark", "io.github.peazip.PeaZip"] },
+  "iTunes": { "names": ["windows media player", "winamp", "foobar2000", "foobar"], "apps": ["org.kde.elisa", "org.strawberrymusicplayer.strawberry", "io.bassi.Amberol"] },
+  "uTorrent": { "names": ["utorrent", "bittorrent"], "apps": ["org.qbittorrent.qBittorrent", "com.transmissionbt.Transmission"] },
+  "Internet Download Manager": { "names": ["idm"], "apps": ["com.github.persepolisdm.persepolis", "org.motrix.Motrix", "com.motrix.next"] },
+  "AutoCAD": { "names": ["auto cad"], "apps": ["org.freecad.FreeCAD", "org.librecad.librecad"] },
+  "SketchUp": { "names": ["3ds max", "maya", "cinema 4d"], "apps": ["org.blender.Blender", "com.sweethome3d.Sweethome3d"] },
+  "FaceTime": { "names": ["google meet", "microsoft teams", "=teams"], "apps": ["us.zoom.Zoom", "org.jitsi.jitsi-meet", "com.github.IsmaelMartinez.teams_for_linux"] },
+  "LINE": { "names": ["line messenger", "=line"], "apps": ["org.telegram.desktop", "org.signal.Signal"] },
+  "CCleaner": { "names": [], "apps": ["org.bleachbit.BleachBit"] },
+  "Rufus": { "names": ["balena etcher", "etcher"], "apps": ["org.fedoraproject.MediaWriter", "io.gitlab.adhami3310.Impression"] },
+  "TeamViewer": { "names": ["remote desktop connection"], "apps": ["com.rustdesk.RustDesk", "org.remmina.Remmina"] },
+  "BlueStacks": { "names": ["android emulator"], "apps": ["com.google.AndroidStudio"] },
+  "Snipping Tool": { "names": ["lightshot", "snagit"], "apps": ["org.kde.spectacle", "org.flameshot.Flameshot"] }
+},
+"meanings": {
+  "fillers": ["a", "an", "the", "app", "apps", "application", "applications", "program", "programs", "software", "for", "to", "with", "and", "my", "free", "best", "good", "top", "popular", "that", "is", "are", "of", "some", "i", "want", "need", "แอป", "โปรแกรม", "ฟรี", "アプリ", "ソフト", "無料"],
+  "list": [
+    { "filter": { "offline": true }, "words": ["without internet", "no internet", "works offline", "offline", "ไม่ใช้อินเทอร์เน็ต", "ไม่ต้องใช้เน็ต", "ออฟไลน์", "オフライン"] },
+    { "filter": { "open": true }, "words": ["open source", "open-source", "opensource", "foss", "โอเพนซอร์ส", "โอเพ่นซอร์ส", "オープンソース"] },
+    { "filter": { "verified": true }, "words": ["verified", "official", "ของแท้", "ทางการ", "公式"] },
+    { "filter": { "private": true }, "words": ["private", "sandboxed", "ปลอดภัย", "ส่วนตัว", "安全な"] },
+    { "filter": { "size": 50 }, "words": ["small", "tiny", "lightweight", "ขนาดเล็ก", "เบา", "小さい", "軽い"] },
+    { "filter": { "category": "games" }, "words": ["games", "game", "เกมส์", "เกม", "ゲーム"] }
+  ]
+},
+"translated": {
+  "แต่งรูป": "photo editor", "แต่งภาพ": "photo editor", "ตัดต่อวิดีโอ": "video editor", "ตัดต่อ": "video editor", "วาดรูป": "drawing", "ดูหนัง": "video player", "ฟังเพลง": "music player", "เพลง": "music", "แชท": "chat",
+  "อีเมล": "email", "เบราว์เซอร์": "browser", "ปฏิทิน": "calendar", "จดโน้ต": "notes", "บันทึกหน้าจอ": "screen recorder", "เขียนโปรแกรม": "programming", "หมากรุก": "chess", "แข่งรถ": "racing", "เด็ก": "children", "รหัสผ่าน": "password", "แปลภาษา": "translate",
+  "写真編集": "photo editor", "動画編集": "video editor", "写真": "photo", "動画": "video", "お絵かき": "drawing", "イラスト": "drawing", "音楽": "music", "チャット": "chat", "メール": "email", "ブラウザ": "browser", "カレンダー": "calendar",
+  "メモ": "notes", "画面録画": "screen recorder", "プログラミング": "programming", "将棋": "shogi", "チェス": "chess", "レース": "racing", "子供": "children", "パスワード": "password", "翻訳": "translate"
+},
+"kinds": {
+  "browser": "WebBrowser", "email": "Email", "mail": "Email", "chat": "InstantMessaging", "messenger": "InstantMessaging", "ide": "IDE", "calculator": "Calculator", "calendar": "Calendar", "terminal": "TerminalEmulator",
+  "spreadsheet": "Spreadsheet", "presentation": "Presentation", "torrent": "P2P", "emulator": "Emulator", "puzzle": "LogicGame", "shooter": "Shooter", "clock": "Clock", "drawing": "2DGraphics", "3d": "3DGraphics", "math": "Math",
+  "maps": "Maps", "map": "Maps", "rss": "Feed", "astronomy": "Astronomy", "chemistry": "Chemistry", "typing": "Education", "scanner": "Scanning", "recorder": "Recorder", "photo": "Photography"
+},
+"synonyms": {
+  "photo": ["image", "picture", "photography"], "picture": ["image", "photo"], "image": ["photo", "picture"], "edit": ["editor", "editing"], "editor": ["edit", "editing", "manipulation"], "movie": ["video", "film"], "film": ["video", "movie"],
+  "watch": ["video", "player"], "song": ["music"], "listen": ["music", "podcast"], "chat": ["messenger", "messaging", "message"], "messenger": ["chat", "messaging"], "message": ["chat", "messaging"], "mail": ["email"], "email": ["mail"],
+  "draw": ["drawing", "paint", "sketch"], "drawing": ["paint", "draw", "sketch"], "paint": ["drawing", "painting"], "write": ["writer", "word", "writing"], "document": ["office", "word", "pdf"], "browser": ["web"], "internet": ["web", "browser"],
+  "note": ["notes", "notebook"], "todo": ["task", "tasks"], "task": ["todo"], "money": ["finance", "budget", "accounting"], "budget": ["finance", "money"], "record": ["recorder", "recording", "capture"], "recorder": ["record", "recording", "capture"],
+  "screen": ["screencast", "desktop"], "kid": ["children", "educational"], "children": ["kids", "educational"], "programming": ["code", "ide", "development"], "code": ["programming", "ide"], "torrent": ["bittorrent"], "download": ["downloader"],
+  "zip": ["archive", "compress"], "backup": ["restore", "sync"], "weather": ["forecast"], "translate": ["translation", "translator"], "password": ["passwords", "2fa"], "virus": ["antivirus"], "racing": ["race", "kart", "car"], "car": ["racing"],
+  "scan": ["scanner"], "ebook": ["book", "books", "epub"], "book": ["ebook", "reader"], "map": ["maps", "navigation"], "clean": ["cleaner", "cleaning"], "stream": ["streaming", "broadcast"], "vpn": ["wireguard"], "typing": ["keyboard"]
+}
+}

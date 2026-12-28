@@ -1,0 +1,830 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+msgid "Accent color from wallpaper"
+msgstr "壁紙に合わせたアクセントカラー"
+
+msgid "Custom accent color"
+msgstr "アクセントカラーを選ぶ"
+
+msgid "Wallpaper"
+msgstr "壁紙"
+
+msgid "Open Image"
+msgstr "画像を開く"
+
+msgid "System Settings"
+msgstr "システム設定"
+
+msgid "Application Launcher"
+msgstr "アプリメニュー"
+
+msgid "Search…"
+msgstr "検索…"
+
+msgid "No matches"
+msgstr "見つかりません"
+
+msgid "Favorites"
+msgstr "お気に入り"
+
+msgid "All Applications"
+msgstr "すべてのアプリ"
+
+msgid "Recent Files"
+msgstr "最近のファイル"
+
+msgid "Add to Favorites"
+msgstr "お気に入りに追加"
+
+msgid "Remove from Favorites"
+msgstr "お気に入りから外す"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Sleep"
+msgstr "スリープ"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Shut Down"
+msgstr "シャットダウン"
+
+msgid "About This Computer"
+msgstr "このコンピュータについて"
+
+msgid "Add a device"
+msgstr "デバイスを追加"
+
+msgid "After {} minutes"
+msgstr "{} 分後"
+
+msgid "All protections are on"
+msgstr "すべての保護がオンです"
+
+msgid "Anyone can use this computer when you walk away"
+msgstr "席を離れると誰でもこのコンピュータを使えます"
+
+msgid "App Store"
+msgstr "アプリストア"
+
+msgid "Automatic screen lock"
+msgstr "自動画面ロック"
+
+msgid "Automatic security updates"
+msgstr "セキュリティの自動更新"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Control Center"
+msgstr "コントロールセンター"
+
+msgid "Disk encryption"
+msgstr "ディスクの暗号化"
+
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+msgid "Empty Trash"
+msgstr "ゴミ箱を空にする"
+
+msgid "Everything is on"
+msgstr "すべてオン"
+
+msgid "Files can be read by whoever takes the disk. It can only be turned on when installing."
+msgstr "ディスクを手にした人はファイルを読めます。オンにできるのはインストール時だけです。"
+
+msgid "Firewall"
+msgstr "ファイアウォール"
+
+msgid "Installed in the background"
+msgstr "バックグラウンドでインストールされます"
+
+msgid "It can be turned on in the computer's own setup"
+msgstr "コンピュータ本体の設定 (BIOS/UEFI) でオンにできます"
+
+msgid "Last checked: {}"
+msgstr "最終確認: {}"
+
+msgid "Log Out {}"
+msgstr "{} をログアウト"
+
+msgid "Network settings"
+msgstr "ネットワーク設定"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Night Light"
+msgstr "夜間モード"
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Only a genuine system can start"
+msgstr "正規のシステムだけが起動できます"
+
+msgid "Other computers can connect to this one"
+msgstr "ほかのコンピュータから接続できます"
+
+msgid "Other computers can't connect to this one"
+msgstr "ほかのコンピュータからは接続できません"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Plugged in"
+msgstr "電源に接続中"
+
+msgid "Protections that are off: {}"
+msgstr "オフになっている保護: {}"
+
+msgid "Restart to finish an update"
+msgstr "再起動すると更新が完了します"
+
+msgid "Security updates wait for you"
+msgstr "セキュリティ更新の確認が必要です"
+
+msgid "Security"
+msgstr "セキュリティ"
+
+msgid "Trash"
+msgstr "ゴミ箱"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Your files can't be read without your password"
+msgstr "パスワードがないとファイルは読めません"
+
+msgid "{} off"
+msgstr "{} 件オフ"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Apps"
+msgstr "アプリ"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Photos"
+msgstr "写真"
+
+msgid "Music"
+msgstr "ミュージック"
+
+msgid "Videos"
+msgstr "ビデオ"
+
+msgid "Calculator"
+msgstr "計算機"
+
+msgid "Text Editor"
+msgstr "テキストエディタ"
+
+msgid "Document Viewer"
+msgstr "文書ビューア"
+
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Archive Manager"
+msgstr "アーカイブマネージャ"
+
+msgid "Scanner"
+msgstr "スキャナー"
+
+msgid "Disks"
+msgstr "ディスク"
+
+msgid "Emoji"
+msgstr "絵文字"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Glass panels"
+msgstr "ガラスのパネル"
+
+msgid "Go back to an earlier state"
+msgstr "以前の状態に戻す"
+
+msgid "%1 isn't made for Linux. These do the same job:"
+msgstr "%1 は Linux 版がありません。同じことができるアプリ:"
+
+msgid "%1 stars or more"
+msgstr "星 %1 つ以上"
+
+msgid "Action"
+msgstr "アクション"
+
+msgid "Adventure"
+msgstr "アドベンチャー"
+
+msgid "Age %1 and up"
+msgstr "%1 歳以上"
+
+msgid "Age %1+"
+msgstr "%1 歳以上"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "All your files"
+msgstr "すべてのファイル"
+
+msgid "Also delete its settings and data"
+msgstr "設定とデータも削除する"
+
+msgid "Another program is installing something. Try again when it is done."
+msgstr "別のプログラムがインストール中です。終わってからもう一度お試しください。"
+
+msgid "App of the day"
+msgstr "今日のアプリ"
+
+msgid "App of the day: %1"
+msgstr "今日のアプリ: %1"
+
+msgid "Apps from %1 aren't kept apart from the system. Its team checks and looks after them."
+msgstr "%1 のアプリはシステムから隔離されません。運営チームが確認し管理しています。"
+
+msgid "Apps: %1"
+msgstr "アプリ: %1"
+
+msgid "Arcade"
+msgstr "アーケード"
+
+msgid "Archives"
+msgstr "圧縮ファイル"
+
+msgid "Astronomy"
+msgstr "天文学"
+
+msgid "Before an update"
+msgstr "アップデートの前"
+
+msgid "Before going back"
+msgstr "元に戻す前"
+
+msgid "Best match"
+msgstr "関連度順"
+
+msgid "Best rated"
+msgstr "評価の高い順"
+
+msgid "Board games"
+msgstr "ボードゲーム"
+
+msgid "Browsers"
+msgstr "ブラウザ"
+
+msgid "Calculators"
+msgstr "電卓"
+
+msgid "Calendars"
+msgstr "カレンダー"
+
+msgid "Camera, controllers and other devices"
+msgstr "カメラ、コントローラーなどの機器"
+
+msgid "Can't see your files"
+msgstr "ファイルを見ない"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cancel: %1"
+msgstr "キャンセル: %1"
+
+msgid "Cards"
+msgstr "カード"
+
+msgid "Chemistry"
+msgstr "化学"
+
+msgid "Clear the search"
+msgstr "検索を消去"
+
+msgid "Clocks"
+msgstr "時計"
+
+msgid "Comes from"
+msgstr "入手元"
+
+msgid "Create"
+msgstr "クリエイティブ"
+
+msgid "Databases"
+msgstr "データベース"
+
+msgid "Develop"
+msgstr "開発"
+
+msgid "Discover"
+msgstr "見つける"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Download size"
+msgstr "ダウンロードサイズ"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Downloads last month"
+msgstr "先月のダウンロード数"
+
+msgid "Drawing"
+msgstr "お絵かき"
+
+msgid "Electronics"
+msgstr "電子工作"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "Everyone"
+msgstr "全年齢"
+
+msgid "Everything is up to date"
+msgstr "すべて最新です"
+
+msgid "Everything that you can reach"
+msgstr "あなたが使えるものすべて"
+
+msgid "Fewer filters find more."
+msgstr "絞り込みを減らすと見つかりやすくなります。"
+
+msgid "Find an installed app"
+msgstr "インストール済みアプリを検索"
+
+msgid "Flathub can't be reached on this system."
+msgstr "このシステムでは Flathub を利用できません。"
+
+msgid "For children"
+msgstr "子ども向け"
+
+msgid "Forget"
+msgstr "忘れる"
+
+msgid "From its real makers"
+msgstr "開発元が公開"
+
+msgid "Games"
+msgstr "ゲーム"
+
+msgid "Geography"
+msgstr "地理"
+
+msgid "Get"
+msgstr "入手"
+
+msgid "Get it from"
+msgstr "入手元"
+
+msgid "Go back"
+msgstr "この状態に戻す"
+
+msgid "Go back and restart"
+msgstr "元に戻して再起動"
+
+msgid "Go back to %1?"
+msgstr "%1 の状態に戻しますか？"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Hide the list"
+msgstr "一覧を隠す"
+
+msgid "If something stopped working, take the system and its apps back. Your own files stay as they are."
+msgstr "調子が悪くなったら、システムとアプリを元に戻せます。あなたのファイルはそのままです。"
+
+msgid "In my language"
+msgstr "日本語に対応"
+
+msgid "In the last month"
+msgstr "1 か月以内"
+
+msgid "In the last six months"
+msgstr "6 か月以内"
+
+msgid "In the last year"
+msgstr "1 年以内"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Install %1?"
+msgstr "%1 をインストールしますか？"
+
+msgid "Install them when it suits you."
+msgstr "都合のよいときにインストールしてください。"
+
+msgid "Install them when it suits you. You can always go back."
+msgstr "都合のよいときにどうぞ。いつでも元に戻せます。"
+
+msgid "Installed"
+msgstr "インストール済み"
+
+msgid "Installing"
+msgstr "インストール中"
+
+msgid "Installing updates"
+msgstr "アップデートをインストール中"
+
+msgid "Instead of %1"
+msgstr "%1 の代わり"
+
+msgid "Internet"
+msgstr "インターネット"
+
+msgid "It can start other programs. Only use it if you trust its makers."
+msgstr "ほかのプログラムを起動できます。開発元を信頼できる場合だけ使ってください。"
+
+msgid "It is installed. You find it in the app menu."
+msgstr "インストールしました。アプリメニューから開けます。"
+
+msgid "It never goes online"
+msgstr "インターネットに接続しません"
+
+msgid "Its code"
+msgstr "ソースコード"
+
+msgid "Languages"
+msgstr "語学"
+
+msgid "Learn"
+msgstr "学ぶ"
+
+msgid "Look again"
+msgstr "もう一度確認"
+
+msgid "Looking for updates"
+msgstr "アップデートを確認中"
+
+msgid "Mathematics"
+msgstr "数学"
+
+msgid "Messages"
+msgstr "メッセージ"
+
+msgid "Money"
+msgstr "お金"
+
+msgid "Most popular"
+msgstr "人気順"
+
+msgid "Music and video"
+msgstr "音楽と動画"
+
+msgid "Name"
+msgstr "名前順"
+
+msgid "Never goes online, never sees your files"
+msgstr "接続もせず、ファイルも見ないアプリ"
+
+msgid "New here? Find your old programs"
+msgstr "はじめての方へ: 使い慣れたソフトの代わりを探す"
+
+msgid "New in the store"
+msgstr "新着"
+
+msgid "News"
+msgstr "ニュース"
+
+msgid "Not installed yet"
+msgstr "未インストール"
+
+msgid "Not public"
+msgstr "非公開"
+
+msgid "Nothing fits all of this"
+msgstr "条件に合うアプリがありません"
+
+msgid "Old consoles"
+msgstr "レトロゲーム機"
+
+msgid "On your disk"
+msgstr "ディスク使用量"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Open source"
+msgstr "オープンソース"
+
+msgid "Opening the store"
+msgstr "ストアを開いています"
+
+msgid "Order: %1"
+msgstr "並べ替え: %1"
+
+msgid "Otherwise only files that you open with it"
+msgstr "それ以外は、このアプリで開いたファイルだけ"
+
+msgid "Parts of the system: %1. For security: %2."
+msgstr "システムの部品: %1、うちセキュリティ関連: %2"
+
+msgid "Physics"
+msgstr "物理学"
+
+msgid "Picture %1 of %2"
+msgstr "画像 %1 / %2"
+
+msgid "Players"
+msgstr "プレーヤー"
+
+msgid "Popular"
+msgstr "人気"
+
+msgid "Presentations"
+msgstr "プレゼンテーション"
+
+msgid "Programming"
+msgstr "プログラミング"
+
+msgid "Public"
+msgstr "公開"
+
+msgid "Published by its real makers"
+msgstr "開発元が公開しています"
+
+msgid "Puzzles"
+msgstr "パズル"
+
+msgid "Rating"
+msgstr "評価"
+
+msgid "Ratings: %1"
+msgstr "評価数: %1"
+
+msgid "Recently updated"
+msgstr "更新が新しい順"
+
+msgid "Recording"
+msgstr "録音・録画"
+
+msgid "Remember today's state"
+msgstr "今の状態を記憶"
+
+msgid "Remembered by you"
+msgstr "手動で記憶"
+
+msgid "Remote control"
+msgstr "リモート操作"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Remove %1?"
+msgstr "%1 を削除しますか？"
+
+msgid "Remove all filters"
+msgstr "絞り込みをすべて解除"
+
+msgid "Remove the filter: %1"
+msgstr "絞り込みを解除: %1"
+
+msgid "Removing"
+msgstr "削除中"
+
+msgid "Report a problem"
+msgstr "問題を報告"
+
+msgid "Results for “%1”"
+msgstr "「%1」の検索結果"
+
+msgid "Role-playing"
+msgstr "ロールプレイング"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Security updates install themselves in the background."
+msgstr "セキュリティ更新は自動でインストールされます。"
+
+msgid "See all"
+msgstr "すべて見る"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Show the list"
+msgstr "一覧を表示"
+
+msgid "Simulation"
+msgstr "シミュレーション"
+
+msgid "Smallest first"
+msgstr "サイズの小さい順"
+
+msgid "Some of them close security holes, so don't wait long."
+msgstr "セキュリティ上の問題を直すものがあります。早めにどうぞ。"
+
+msgid "Source code"
+msgstr "ソースコード"
+
+msgid "Speakers and microphone"
+msgstr "スピーカーとマイク"
+
+msgid "Starting"
+msgstr "開始中"
+
+msgid "Strategy"
+msgstr "ストラテジー"
+
+msgid "Suitable for"
+msgstr "対象年齢"
+
+msgid "Support its makers"
+msgstr "開発元を支援"
+
+msgid "System monitors"
+msgstr "システムモニター"
+
+msgid "Tables"
+msgstr "表計算"
+
+msgid "Tasks and projects"
+msgstr "タスクとプロジェクト"
+
+msgid "Terminals"
+msgstr "端末"
+
+msgid "Text editors"
+msgstr "テキストエディター"
+
+msgid "The first time takes a little longer"
+msgstr "初回は少し時間がかかります"
+
+msgid "The internet"
+msgstr "インターネット"
+
+msgid "The system and its apps return to how they were then, and the computer restarts. Your own files stay as they are, and you can undo this step. Save your work first."
+msgstr "システムとアプリがその時の状態に戻り、コンピューターが再起動します。あなたのファイルはそのままで、この操作は後で取り消せます。先に作業を保存してください。"
+
+msgid "The system remembers its state before every update. The first one will show here."
+msgstr "アップデートの前に毎回、状態を記憶します。最初の記録がここに表示されます。"
+
+msgid "The whole system"
+msgstr "システム全体"
+
+msgid "There is no connection to the store. Check your internet."
+msgstr "ストアに接続できません。インターネット接続を確認してください。"
+
+msgid "There is not enough free space on the disk."
+msgstr "ディスクの空き容量が足りません。"
+
+msgid "These parts of the system need it and would be removed as well: %1"
+msgstr "次の部品はこのアプリを必要とするため、一緒に削除されます: %1"
+
+msgid "This file can't be installed: it is damaged or not an app."
+msgstr "このファイルはインストールできません。壊れているか、アプリではありません。"
+
+msgid "This file doesn't come from the store, so nobody has checked it. Only install it if you trust the place where you got it."
+msgstr "このファイルはストアのものではなく、確認されていません。入手元を信頼できる場合だけインストールしてください。"
+
+msgid "Tools"
+msgstr "ツール"
+
+msgid "Try a word for what it should do, such as “photo editor”."
+msgstr "「写真編集」のように、したいことを入力してみてください。"
+
+msgid "Ubuntu's archive doesn't have this app at the moment. Look for updates, then try again."
+msgstr "今は Ubuntu の保管庫にこのアプリがありません。アップデートを確認してから、もう一度お試しください。"
+
+msgid "Up to %1"
+msgstr "%1 まで"
+
+msgid "Update all"
+msgstr "すべて更新"
+
+msgid "Updated"
+msgstr "更新時期"
+
+msgid "Updates"
+msgstr "アップデート"
+
+msgid "Updates are ready"
+msgstr "アップデートがあります"
+
+msgid "Vector graphics"
+msgstr "ベクター画像"
+
+msgid "Version"
+msgstr "バージョン"
+
+msgid "Version %1"
+msgstr "バージョン %1"
+
+msgid "Version %1, %2"
+msgstr "バージョン %1、%2"
+
+msgid "Version %1, by %2"
+msgstr "バージョン %1、作成者 %2"
+
+msgid "Version control"
+msgstr "バージョン管理"
+
+msgid "Video and sound editing"
+msgstr "動画と音声の編集"
+
+msgid "Video calls"
+msgstr "ビデオ通話"
+
+msgid "Waiting"
+msgstr "待機中"
+
+msgid "Website"
+msgstr "ウェブサイト"
+
+msgid "Websites"
+msgstr "ウェブ制作"
+
+msgid "What it can reach"
+msgstr "アクセスできるもの"
+
+msgid "What it does"
+msgstr "このアプリについて"
+
+msgid "What's new"
+msgstr "新機能"
+
+msgid "Work"
+msgstr "仕事"
+
+msgid "Works offline"
+msgstr "オフラインで使える"
+
+msgid "Writing"
+msgstr "文書作成"
+
+msgid "You can keep working. Don't switch the computer off."
+msgstr "作業は続けられます。電源は切らないでください。"
+
+msgid "Your desktop"
+msgstr "デスクトップ"
+
+msgid "Your documents"
+msgstr "ドキュメント"
+
+msgid "Your downloads"
+msgstr "ダウンロードフォルダー"
+
+msgid "Your music"
+msgstr "ミュージック"
+
+msgid "Your pictures"
+msgstr "画像フォルダー"
+
+msgid "Your videos"
+msgstr "ビデオ"
+
+msgid "Only files that you open with it"
+msgstr "このアプリで開いたファイルだけ"
+
+msgid "Parts of the system: %1."
+msgstr "システムの部品: %1"

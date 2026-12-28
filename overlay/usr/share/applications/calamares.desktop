@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install @NAME@
+Comment=Install @NAME@ on this computer
+Exec=sudo calamares
+TryExec=calamares
+StartupWMClass=calamares
+Icon=system-software-install
+Categories=Qt;System;

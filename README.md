@@ -35,7 +35,7 @@ It adds a glass look of its own, an App Store that knows the programs you used b
 <br />
 
 > [!IMPORTANT]
-> **OreluneOS 0.1 is a preview.** It installs, starts and passes its tests in virtual machines. It hasn't been tried on real computers yet, and there is no download yet. The source code isn’t in this repository yet either.
+> **OreluneOS 0.1 is a preview.** It installs, starts and passes its tests in virtual machines. It hasn't been tried on real computers yet, and there is no download yet. If you like, you can [build it yourself](BUILDING.md).
 
 <br />
 
@@ -236,6 +236,15 @@ If the desktop doesn’t start any more, the same list is in the start menu.
 
 You can try it from a USB stick before installing anything. The ISO is 2.5 GB.
 
+**Build it yourself.** On Ubuntu 26.04, or in WSL on Windows, two commands make the ISO and test it:
+
+```bash
+sudo ./build.sh
+sudo ./test.sh
+```
+
+[BUILDING.md](BUILDING.md) says what to install first, and what is where.
+
 <br />
 
 ## What is tested, and what isn’t
@@ -250,12 +259,13 @@ Something counts as working only after a test has passed on the finished ISO. Ea
 | Next to Windows (its partitions and files) | 84 of 84 |
 | In Thai | 85 of 85 |
 | In Japanese, with its typing helper | 85 of 85 |
+| With NVIDIA’s driver, for a pretend card | 84 of 84 |
 
 **Not known to work yet:**
 
 - Real Wi-Fi, sound, Bluetooth and graphics chips, and sleep on a real laptop. The tests use virtual ones.
 - Installing next to a real Windows. The test disk has its partitions and files, but not a running Windows, and none locked with BitLocker.
-- NVIDIA’s driver installs and Secure Boot accepts it, but no picture was ever drawn with it.
+- Pictures drawn by NVIDIA’s driver. The right one is offered for an RTX 5090, installs, and Secure Boot accepts it, but the tests have no real card.
 - Our Thai and Japanese texts. No native speaker has read them yet.
 
 If you can help with one of these, please [open an issue](https://github.com/AlessyJay/OreluneOS/issues).
@@ -266,7 +276,6 @@ If you can help with one of these, please [open an issue](https://github.com/Ale
 
 - [ ] First start on real computers: a desktop and a laptop
 - [ ] An update source for our own parts (built and tested, not open yet)
-- [ ] The source code in this repository
 - [ ] A download, with a privacy notice
 - [ ] Thai and Japanese read by native speakers
 - [ ] A real Windows next to it, large screens and several screens
@@ -279,14 +288,14 @@ OreluneOS doesn’t start from zero. Ubuntu brings the kernel, the drivers and t
 
 | Part of the source | What it does |
 | :--- | :--- |
-| `src/store/` | The App Store, with updates and going back |
-| `src/control/` | The Control Center in the top bar |
-| `src/phases/` | The change between light and dark |
-| `patches/` | The glass, the window style and a more readable installer, as changes to KDE’s and Calamares’ code |
-| `theme/` | Colours, icons, wallpapers, bar and dock, all drawn by scripts |
-| `overlay/` | Settings, the app menu, restore points, the sign-in screen |
-| `po/` | Translations |
-| `test.sh` | The tests |
+| [`src/store/`](src/store/) | The App Store, with updates and going back |
+| [`src/control/`](src/control/) | The Control Center in the top bar |
+| [`src/phases/`](src/phases/) | The change between light and dark |
+| [`patches/`](patches/) | The glass, the window style and a more readable installer, as changes to KDE’s and Calamares’ code |
+| [`theme/`](theme/) | Colours, icons, wallpapers, bar and dock, all drawn by scripts |
+| [`overlay/`](overlay/) | Settings, the app menu, restore points, the sign-in screen |
+| [`po/`](po/) | Translations |
+| [`test.sh`](test.sh) | The tests |
 
 <details>
 <summary><b>Questions</b></summary>
@@ -307,6 +316,12 @@ OreluneOS doesn’t start from zero. Ubuntu brings the kernel, the drivers and t
 ## Take part
 
 Found something odd, or have an idea? [Open an issue](https://github.com/AlessyJay/OreluneOS/issues). A picture and what you did just before help the most.
+
+<br />
+
+## Licence
+
+OreluneOS’ own parts are free software under the [GNU General Public License](LICENSE), version 3 or any later version: use them, change them and pass them on, and keep what you pass on just as free. Our changes to KDE’s and Calamares’ code, in [`patches/`](patches/), stay under the licences of those projects. The programs in the ISO that others made keep their own.
 
 <br />
 

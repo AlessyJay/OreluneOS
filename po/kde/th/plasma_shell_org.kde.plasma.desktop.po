@@ -1,0 +1,73 @@
+# Thai for KDE's own lock screen, which KDE has no Thai for
+msgid ""
+msgstr ""
+"Language: th\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@action:button accessible only"
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+msgctxt "@action:button no-password unlock"
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+msgctxt "@action:button"
+msgid "&Hibernate"
+msgstr "ไฮเบอร์เนต"
+
+msgctxt "@action:button"
+msgid "Slee&p"
+msgstr "พักเครื่อง"
+
+msgctxt "@action:button"
+msgid "Switch &User"
+msgstr "สลับผู้ใช้"
+
+msgctxt "@info:placeholder in text field"
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgctxt "@info:status"
+msgid "Caps Lock is on"
+msgstr "เปิด Caps Lock อยู่"
+
+msgctxt "@info:status"
+msgid "No media playing"
+msgstr "ไม่มีสื่อที่กำลังเล่น"
+
+msgctxt "@info:status"
+msgid "No title"
+msgstr "ไม่มีชื่อ"
+
+msgctxt "@info:status"
+msgid "Unlocking failed"
+msgstr "ปลดล็อกไม่สำเร็จ"
+
+msgctxt "@action:button Accessible only"
+msgid "Next track"
+msgstr "เพลงถัดไป"
+
+msgctxt "@action:button Accessible only"
+msgid "Play or Pause media"
+msgstr "เล่นหรือหยุดชั่วคราว"
+
+msgctxt "@action:button Accessible only"
+msgid "Previous track"
+msgstr "เพลงก่อนหน้า"
+
+msgctxt "@info:usagetip"
+msgid "(or scan your fingerprint on the reader)"
+msgstr "(หรือแตะเครื่องอ่านลายนิ้วมือ)"
+
+msgctxt "@info:usagetip"
+msgid "(or scan your smartcard)"
+msgstr "(หรือใช้สมาร์ตการ์ด)"
+
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "สลับแป้นพิมพ์"
+
+msgctxt "Button to show/hide virtual keyboard"
+msgid "Virtual Keyboard"
+msgstr "แป้นพิมพ์บนจอ"

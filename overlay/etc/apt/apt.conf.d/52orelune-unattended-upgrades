@@ -1,0 +1,9 @@
+// The default rule matches on the distro's own name, which is no longer "Ubuntu" here:
+// without this line, no security update would ever install by itself.
+// The plain @SUITE@ has no updates, but what a fix may need in addition
+Unattended-Upgrade::Allowed-Origins { "Ubuntu:@SUITE@-security"; "Ubuntu:@SUITE@"; };
+Unattended-Upgrade::Origins-Pattern { "site=packages.mozilla.org"; "origin=@NAME@"; };
+// Settings files that someone changed stay as they are. Without this an update that brings a new one waits for an answer that never comes
+DPkg::Options { "--force-confdef"; "--force-confold"; };
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";

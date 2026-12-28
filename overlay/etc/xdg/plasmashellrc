@@ -1,0 +1,12 @@
+# Pop-ups of the top bar float free of it. Its number depends on how many screens there are at the first start
+[PlasmaViews][Panel 2]
+floatingApplets=1
+
+[PlasmaViews][Panel 3]
+floatingApplets=1
+
+[PlasmaViews][Panel 4]
+floatingApplets=1
+
+[PlasmaViews][Panel 5]
+floatingApplets=1

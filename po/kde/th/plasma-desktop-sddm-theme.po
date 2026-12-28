@@ -1,0 +1,65 @@
+# Thai for KDE's own sign-in screen, which KDE has no Thai for
+msgid ""
+msgstr ""
+"Language: th\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "@info:placeholder in textfield"
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgctxt "@action:button Accessible name"
+msgid "Log in"
+msgstr "เข้าสู่ระบบ"
+
+msgctxt "@action:button For switching to a username and password prompt"
+msgid "Other…"
+msgstr "ผู้ใช้อื่น…"
+
+msgctxt "@action:button Suspend to RAM"
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+msgctxt "@action:button opens layout chooser %1 is current"
+msgid "Keyboard Layout: %1"
+msgstr "แป้นพิมพ์: %1"
+
+msgctxt "@action:button opens sessions menu %1 is current"
+msgid "Desktop Session: %1"
+msgstr "เดสก์ท็อป: %1"
+
+msgctxt "@action:button"
+msgid "List Users"
+msgstr "แสดงรายชื่อผู้ใช้"
+
+msgctxt "@action:button"
+msgid "Restart"
+msgstr "รีสตาร์ท"
+
+msgctxt "@action:button"
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+msgctxt "@info:placeholder in textfield"
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+msgctxt "@info:status"
+msgid "Caps Lock is on"
+msgstr "เปิด Caps Lock อยู่"
+
+msgctxt "@info:status"
+msgid "Login Failed"
+msgstr "เข้าสู่ระบบไม่สำเร็จ"
+
+msgctxt "@info:usagetip"
+msgid "Type in Username and Password"
+msgstr "พิมพ์ชื่อผู้ใช้และรหัสผ่าน"
+
+msgctxt "Button to show/hide virtual keyboard"
+msgid "Virtual Keyboard"
+msgstr "แป้นพิมพ์บนจอ"
+
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "ไฮเบอร์เนต"

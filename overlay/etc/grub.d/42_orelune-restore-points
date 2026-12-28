@@ -1,0 +1,5 @@
+#!/bin/sh
+# Earlier states of the system in the start menu. The list is written by /usr/lib/orelune/restore-point
+cat <<'IN'
+if [ -s $prefix/restore-points.cfg ]; then source $prefix/restore-points.cfg; fi
+IN

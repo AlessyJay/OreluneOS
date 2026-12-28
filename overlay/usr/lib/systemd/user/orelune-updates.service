@@ -1,0 +1,8 @@
+[Unit]
+Description=Look for updates and say so when there are any
+# Not in the system on the USB stick, which forgets them
+ConditionKernelCommandLine=!boot=casper
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/orelune-store --check

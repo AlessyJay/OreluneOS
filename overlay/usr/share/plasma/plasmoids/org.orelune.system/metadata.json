@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.orelune.system",
+        "Name": "System menu",
+        "Description": "About this computer, settings, sleep and shutting down",
+        "Icon": "orelune",
+        "Category": "System Information",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

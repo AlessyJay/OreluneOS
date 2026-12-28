@@ -1,0 +1,11 @@
+[General]
+count=1
+rules=password-windows
+
+[password-windows]
+Description=The question for the password stays in front, so it can't get lost behind the app that needs it
+above=true
+aboverule=2
+types=4294967295
+wmclass=polkit-kde-authentication-agent
+wmclassmatch=2

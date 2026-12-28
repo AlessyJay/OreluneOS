@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Additional Drivers
+Name[th]=ไดรเวอร์เพิ่มเติม
+Comment=Install NVIDIA graphics and other drivers
+Exec=pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY software-properties-qt --open-tab=4
+Icon=cpu
+Categories=Qt;Settings;HardwareSettings;
+Keywords=nvidia;graphics;gpu;driver;

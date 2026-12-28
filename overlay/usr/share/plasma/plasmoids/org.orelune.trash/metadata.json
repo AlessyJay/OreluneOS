@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.orelune.trash",
+        "Name": "Trash",
+        "Description": "The trash for the dock, in colour",
+        "Icon": "user-trash",
+        "Category": "File System",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

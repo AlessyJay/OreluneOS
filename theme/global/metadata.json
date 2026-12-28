@@ -1,0 +1,10 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.orelune.@MODE@",
+        "Name": "Orelune @TITLE@",
+        "Description": "OreluneOS, @MODE@",
+        "License": "GPL-2.0-or-later"
+    },
+    "X-Plasma-APIVersion": "2"
+}

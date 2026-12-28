@@ -1,0 +1,830 @@
+msgid ""
+msgstr ""
+"Language: th\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+msgid "Appearance"
+msgstr "รูปลักษณ์"
+
+msgid "Accent color"
+msgstr "สีเน้น"
+
+msgid "Accent color from wallpaper"
+msgstr "สีเน้นตามภาพพื้นหลัง"
+
+msgid "Custom accent color"
+msgstr "เลือกสีเน้นเอง"
+
+msgid "Wallpaper"
+msgstr "ภาพพื้นหลัง"
+
+msgid "Open Image"
+msgstr "เปิดภาพ"
+
+msgid "System Settings"
+msgstr "การตั้งค่าระบบ"
+
+msgid "Application Launcher"
+msgstr "เมนูแอป"
+
+msgid "Search…"
+msgstr "ค้นหา…"
+
+msgid "No matches"
+msgstr "ไม่พบรายการ"
+
+msgid "Favorites"
+msgstr "รายการโปรด"
+
+msgid "All Applications"
+msgstr "แอปทั้งหมด"
+
+msgid "Recent Files"
+msgstr "ไฟล์ล่าสุด"
+
+msgid "Add to Favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+msgid "Remove from Favorites"
+msgstr "เอาออกจากรายการโปรด"
+
+msgid "Lock"
+msgstr "ล็อก"
+
+msgid "Sleep"
+msgstr "สลีป"
+
+msgid "Restart"
+msgstr "รีสตาร์ท"
+
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+msgid "About This Computer"
+msgstr "เกี่ยวกับคอมพิวเตอร์นี้"
+
+msgid "Add a device"
+msgstr "เพิ่มอุปกรณ์"
+
+msgid "After {} minutes"
+msgstr "หลังจาก {} นาที"
+
+msgid "All protections are on"
+msgstr "เปิดการป้องกันครบทุกอย่างแล้ว"
+
+msgid "Anyone can use this computer when you walk away"
+msgstr "ใครก็ใช้คอมพิวเตอร์นี้ได้เมื่อคุณไม่อยู่"
+
+msgid "App Store"
+msgstr "ร้านแอป"
+
+msgid "Automatic screen lock"
+msgstr "ล็อกหน้าจออัตโนมัติ"
+
+msgid "Automatic security updates"
+msgstr "อัปเดตความปลอดภัยอัตโนมัติ"
+
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+msgid "Connect"
+msgstr "เชื่อมต่อ"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
+
+msgid "Control Center"
+msgstr "ศูนย์ควบคุม"
+
+msgid "Disk encryption"
+msgstr "การเข้ารหัสดิสก์"
+
+msgid "Do Not Disturb"
+msgstr "ห้ามรบกวน"
+
+msgid "Empty Trash"
+msgstr "ล้างถังขยะ"
+
+msgid "Everything is on"
+msgstr "เปิดครบทุกอย่าง"
+
+msgid "Files can be read by whoever takes the disk. It can only be turned on when installing."
+msgstr "ใครก็ตามที่ได้ดิสก์ไปจะอ่านไฟล์ได้ เปิดใช้ได้เฉพาะตอนติดตั้งเท่านั้น"
+
+msgid "Firewall"
+msgstr "ไฟร์วอลล์"
+
+msgid "Installed in the background"
+msgstr "ติดตั้งให้อยู่เบื้องหลัง"
+
+msgid "It can be turned on in the computer's own setup"
+msgstr "เปิดได้ในหน้าตั้งค่าของตัวเครื่อง (BIOS/UEFI)"
+
+msgid "Last checked: {}"
+msgstr "ตรวจล่าสุด: {}"
+
+msgid "Log Out {}"
+msgstr "ออกจากระบบ {}"
+
+msgid "Network settings"
+msgstr "การตั้งค่าเครือข่าย"
+
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgid "Night Light"
+msgstr "แสงกลางคืน"
+
+msgid "Not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+msgid "Off"
+msgstr "ปิด"
+
+msgid "On"
+msgstr "เปิด"
+
+msgid "Only a genuine system can start"
+msgstr "เริ่มได้เฉพาะระบบของแท้เท่านั้น"
+
+msgid "Other computers can connect to this one"
+msgstr "คอมพิวเตอร์เครื่องอื่นเชื่อมต่อเข้ามาได้"
+
+msgid "Other computers can't connect to this one"
+msgstr "คอมพิวเตอร์เครื่องอื่นเชื่อมต่อเข้ามาไม่ได้"
+
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgid "Plugged in"
+msgstr "เสียบปลั๊กอยู่"
+
+msgid "Protections that are off: {}"
+msgstr "การป้องกันที่ปิดอยู่: {}"
+
+msgid "Restart to finish an update"
+msgstr "รีสตาร์ทเพื่ออัปเดตให้เสร็จ"
+
+msgid "Security updates wait for you"
+msgstr "มีอัปเดตความปลอดภัยรอคุณอยู่"
+
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+msgid "Trash"
+msgstr "ถังขยะ"
+
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+msgid "Your files can't be read without your password"
+msgstr "อ่านไฟล์ของคุณไม่ได้หากไม่มีรหัสผ่าน"
+
+msgid "{} off"
+msgstr "ปิดอยู่ {} อย่าง"
+
+msgid "Back"
+msgstr "ย้อนกลับ"
+
+msgid "Apps"
+msgstr "แอป"
+
+msgid "Files"
+msgstr "ไฟล์"
+
+msgid "Photos"
+msgstr "รูปภาพ"
+
+msgid "Music"
+msgstr "เพลง"
+
+msgid "Videos"
+msgstr "วิดีโอ"
+
+msgid "Calculator"
+msgstr "เครื่องคิดเลข"
+
+msgid "Text Editor"
+msgstr "โปรแกรมแก้ไขข้อความ"
+
+msgid "Document Viewer"
+msgstr "โปรแกรมดูเอกสาร"
+
+msgid "Terminal"
+msgstr "เทอร์มินัล"
+
+msgid "Screenshot"
+msgstr "จับภาพหน้าจอ"
+
+msgid "Archive Manager"
+msgstr "โปรแกรมจัดการไฟล์บีบอัด"
+
+msgid "Scanner"
+msgstr "สแกนเนอร์"
+
+msgid "Disks"
+msgstr "ดิสก์"
+
+msgid "Emoji"
+msgstr "อีโมจิ"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "Glass panels"
+msgstr "แผงแบบกระจกใส"
+
+msgid "Go back to an earlier state"
+msgstr "ย้อนกลับไปสถานะก่อนหน้า"
+
+msgid "%1 isn't made for Linux. These do the same job:"
+msgstr "%1 ไม่มีบน Linux แต่แอปเหล่านี้ทำงานแทนกันได้:"
+
+msgid "%1 stars or more"
+msgstr "%1 ดาวขึ้นไป"
+
+msgid "Action"
+msgstr "แอ็กชัน"
+
+msgid "Adventure"
+msgstr "ผจญภัย"
+
+msgid "Age %1 and up"
+msgstr "อายุ %1 ปีขึ้นไป"
+
+msgid "Age %1+"
+msgstr "%1 ปีขึ้นไป"
+
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgid "All your files"
+msgstr "ไฟล์ทั้งหมดของคุณ"
+
+msgid "Also delete its settings and data"
+msgstr "ลบการตั้งค่าและข้อมูลของแอปด้วย"
+
+msgid "Another program is installing something. Try again when it is done."
+msgstr "โปรแกรมอื่นกำลังติดตั้งอยู่ ลองใหม่เมื่อเสร็จแล้ว"
+
+msgid "App of the day"
+msgstr "แอปประจำวัน"
+
+msgid "App of the day: %1"
+msgstr "แอปประจำวัน: %1"
+
+msgid "Apps from %1 aren't kept apart from the system. Its team checks and looks after them."
+msgstr "แอปจาก %1 ไม่ได้ถูกแยกออกจากระบบ แต่ทีมงานของที่นั่นตรวจสอบและดูแลให้"
+
+msgid "Apps: %1"
+msgstr "แอป: %1"
+
+msgid "Arcade"
+msgstr "อาร์เคด"
+
+msgid "Archives"
+msgstr "ไฟล์บีบอัด"
+
+msgid "Astronomy"
+msgstr "ดาราศาสตร์"
+
+msgid "Before an update"
+msgstr "ก่อนการอัปเดต"
+
+msgid "Before going back"
+msgstr "ก่อนย้อนกลับ"
+
+msgid "Best match"
+msgstr "ตรงที่สุด"
+
+msgid "Best rated"
+msgstr "คะแนนสูงสุด"
+
+msgid "Board games"
+msgstr "เกมกระดาน"
+
+msgid "Browsers"
+msgstr "เบราว์เซอร์"
+
+msgid "Calculators"
+msgstr "เครื่องคิดเลข"
+
+msgid "Calendars"
+msgstr "ปฏิทิน"
+
+msgid "Camera, controllers and other devices"
+msgstr "กล้อง จอยเกม และอุปกรณ์อื่น"
+
+msgid "Can't see your files"
+msgstr "มองไม่เห็นไฟล์ของคุณ"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Cancel: %1"
+msgstr "ยกเลิก: %1"
+
+msgid "Cards"
+msgstr "ไพ่"
+
+msgid "Chemistry"
+msgstr "เคมี"
+
+msgid "Clear the search"
+msgstr "ล้างคำค้น"
+
+msgid "Clocks"
+msgstr "นาฬิกา"
+
+msgid "Comes from"
+msgstr "มาจาก"
+
+msgid "Create"
+msgstr "สร้างสรรค์"
+
+msgid "Databases"
+msgstr "ฐานข้อมูล"
+
+msgid "Develop"
+msgstr "พัฒนาโปรแกรม"
+
+msgid "Discover"
+msgstr "สำรวจ"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Download size"
+msgstr "ขนาดดาวน์โหลด"
+
+msgid "Downloads"
+msgstr "การดาวน์โหลด"
+
+msgid "Downloads last month"
+msgstr "ดาวน์โหลดเดือนที่แล้ว"
+
+msgid "Drawing"
+msgstr "วาดภาพ"
+
+msgid "Electronics"
+msgstr "อิเล็กทรอนิกส์"
+
+msgid "Email"
+msgstr "อีเมล"
+
+msgid "Everyone"
+msgstr "ทุกคน"
+
+msgid "Everything is up to date"
+msgstr "ทุกอย่างเป็นเวอร์ชันล่าสุด"
+
+msgid "Everything that you can reach"
+msgstr "ทุกอย่างที่คุณเข้าถึงได้"
+
+msgid "Fewer filters find more."
+msgstr "ลดตัวกรองลงเพื่อให้พบมากขึ้น"
+
+msgid "Find an installed app"
+msgstr "ค้นหาแอปที่ติดตั้งแล้ว"
+
+msgid "Flathub can't be reached on this system."
+msgstr "ระบบนี้เข้าถึง Flathub ไม่ได้"
+
+msgid "For children"
+msgstr "สำหรับเด็ก"
+
+msgid "Forget"
+msgstr "ลืม"
+
+msgid "From its real makers"
+msgstr "จากผู้สร้างตัวจริง"
+
+msgid "Games"
+msgstr "เกม"
+
+msgid "Geography"
+msgstr "ภูมิศาสตร์"
+
+msgid "Get"
+msgstr "รับ"
+
+msgid "Get it from"
+msgstr "รับจาก"
+
+msgid "Go back"
+msgstr "ย้อนกลับ"
+
+msgid "Go back and restart"
+msgstr "ย้อนกลับและรีสตาร์ท"
+
+msgid "Go back to %1?"
+msgstr "ย้อนกลับไปวันที่ %1 ไหม"
+
+msgid "Help"
+msgstr "วิธีใช้"
+
+msgid "Hide the list"
+msgstr "ซ่อนรายการ"
+
+msgid "If something stopped working, take the system and its apps back. Your own files stay as they are."
+msgstr "ถ้ามีอะไรใช้งานไม่ได้ ให้ย้อนระบบและแอปกลับไป ไฟล์ของคุณจะไม่เปลี่ยน"
+
+msgid "In my language"
+msgstr "เป็นภาษาของฉัน"
+
+msgid "In the last month"
+msgstr "ภายในหนึ่งเดือน"
+
+msgid "In the last six months"
+msgstr "ภายในหกเดือน"
+
+msgid "In the last year"
+msgstr "ภายในหนึ่งปี"
+
+msgid "Install"
+msgstr "ติดตั้ง"
+
+msgid "Install %1?"
+msgstr "ติดตั้ง %1 ไหม"
+
+msgid "Install them when it suits you."
+msgstr "ติดตั้งเมื่อคุณสะดวก"
+
+msgid "Install them when it suits you. You can always go back."
+msgstr "ติดตั้งเมื่อคุณสะดวก และย้อนกลับได้เสมอ"
+
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+msgid "Installing"
+msgstr "กำลังติดตั้ง"
+
+msgid "Installing updates"
+msgstr "กำลังติดตั้งอัปเดต"
+
+msgid "Instead of %1"
+msgstr "แทน %1"
+
+msgid "Internet"
+msgstr "อินเทอร์เน็ต"
+
+msgid "It can start other programs. Only use it if you trust its makers."
+msgstr "แอปนี้เปิดโปรแกรมอื่นได้ ใช้เมื่อคุณเชื่อใจผู้สร้างเท่านั้น"
+
+msgid "It is installed. You find it in the app menu."
+msgstr "ติดตั้งแล้ว เปิดได้จากเมนูแอป"
+
+msgid "It never goes online"
+msgstr "ไม่เชื่อมต่ออินเทอร์เน็ตเลย"
+
+msgid "Its code"
+msgstr "โค้ดของแอป"
+
+msgid "Languages"
+msgstr "ภาษา"
+
+msgid "Learn"
+msgstr "เรียนรู้"
+
+msgid "Look again"
+msgstr "ตรวจอีกครั้ง"
+
+msgid "Looking for updates"
+msgstr "กำลังหาอัปเดต"
+
+msgid "Mathematics"
+msgstr "คณิตศาสตร์"
+
+msgid "Messages"
+msgstr "ข้อความ"
+
+msgid "Money"
+msgstr "การเงิน"
+
+msgid "Most popular"
+msgstr "ยอดนิยม"
+
+msgid "Music and video"
+msgstr "เพลงและวิดีโอ"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Never goes online, never sees your files"
+msgstr "ไม่ออนไลน์ และไม่เห็นไฟล์ของคุณ"
+
+msgid "New here? Find your old programs"
+msgstr "เพิ่งย้ายมาใช่ไหม หาโปรแกรมที่คุณคุ้นเคย"
+
+msgid "New in the store"
+msgstr "มาใหม่ในร้าน"
+
+msgid "News"
+msgstr "ข่าว"
+
+msgid "Not installed yet"
+msgstr "ยังไม่ได้ติดตั้ง"
+
+msgid "Not public"
+msgstr "ไม่เปิดเผย"
+
+msgid "Nothing fits all of this"
+msgstr "ไม่มีแอปที่ตรงทั้งหมดนี้"
+
+msgid "Old consoles"
+msgstr "เครื่องเกมรุ่นเก่า"
+
+msgid "On your disk"
+msgstr "บนดิสก์ของคุณ"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Open source"
+msgstr "โอเพนซอร์ส"
+
+msgid "Opening the store"
+msgstr "กำลังเปิดร้านค้า"
+
+msgid "Order: %1"
+msgstr "เรียงตาม: %1"
+
+msgid "Otherwise only files that you open with it"
+msgstr "นอกนั้นเห็นเฉพาะไฟล์ที่คุณเปิดด้วยแอปนี้"
+
+msgid "Parts of the system: %1. For security: %2."
+msgstr "ส่วนประกอบของระบบ: %1 เพื่อความปลอดภัย: %2"
+
+msgid "Physics"
+msgstr "ฟิสิกส์"
+
+msgid "Picture %1 of %2"
+msgstr "ภาพที่ %1 จาก %2"
+
+msgid "Players"
+msgstr "โปรแกรมเล่น"
+
+msgid "Popular"
+msgstr "ยอดนิยม"
+
+msgid "Presentations"
+msgstr "งานนำเสนอ"
+
+msgid "Programming"
+msgstr "เขียนโปรแกรม"
+
+msgid "Public"
+msgstr "เปิดเผย"
+
+msgid "Published by its real makers"
+msgstr "เผยแพร่โดยผู้สร้างตัวจริง"
+
+msgid "Puzzles"
+msgstr "ปริศนา"
+
+msgid "Rating"
+msgstr "คะแนน"
+
+msgid "Ratings: %1"
+msgstr "จำนวนคะแนน: %1"
+
+msgid "Recently updated"
+msgstr "อัปเดตล่าสุด"
+
+msgid "Recording"
+msgstr "บันทึก"
+
+msgid "Remember today's state"
+msgstr "จดจำสถานะวันนี้"
+
+msgid "Remembered by you"
+msgstr "คุณจดจำไว้"
+
+msgid "Remote control"
+msgstr "ควบคุมระยะไกล"
+
+msgid "Remove"
+msgstr "ลบออก"
+
+msgid "Remove %1?"
+msgstr "ลบ %1 ไหม"
+
+msgid "Remove all filters"
+msgstr "ล้างตัวกรองทั้งหมด"
+
+msgid "Remove the filter: %1"
+msgstr "เอาตัวกรองออก: %1"
+
+msgid "Removing"
+msgstr "กำลังลบ"
+
+msgid "Report a problem"
+msgstr "แจ้งปัญหา"
+
+msgid "Results for “%1”"
+msgstr "ผลการค้นหา “%1”"
+
+msgid "Role-playing"
+msgstr "สวมบทบาท"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "Security updates install themselves in the background."
+msgstr "อัปเดตความปลอดภัยติดตั้งเองอยู่เบื้องหลัง"
+
+msgid "See all"
+msgstr "ดูทั้งหมด"
+
+msgid "Show"
+msgstr "แสดง"
+
+msgid "Show the list"
+msgstr "แสดงรายการ"
+
+msgid "Simulation"
+msgstr "จำลองสถานการณ์"
+
+msgid "Smallest first"
+msgstr "เล็กที่สุดก่อน"
+
+msgid "Some of them close security holes, so don't wait long."
+msgstr "บางรายการปิดช่องโหว่ความปลอดภัย อย่ารอนาน"
+
+msgid "Source code"
+msgstr "ซอร์สโค้ด"
+
+msgid "Speakers and microphone"
+msgstr "ลำโพงและไมโครโฟน"
+
+msgid "Starting"
+msgstr "กำลังเริ่ม"
+
+msgid "Strategy"
+msgstr "วางแผน"
+
+msgid "Suitable for"
+msgstr "เหมาะสำหรับ"
+
+msgid "Support its makers"
+msgstr "สนับสนุนผู้สร้าง"
+
+msgid "System monitors"
+msgstr "ดูการทำงานของระบบ"
+
+msgid "Tables"
+msgstr "ตารางคำนวณ"
+
+msgid "Tasks and projects"
+msgstr "งานและโครงการ"
+
+msgid "Terminals"
+msgstr "เทอร์มินัล"
+
+msgid "Text editors"
+msgstr "โปรแกรมแก้ไขข้อความ"
+
+msgid "The first time takes a little longer"
+msgstr "ครั้งแรกใช้เวลานานกว่าปกติเล็กน้อย"
+
+msgid "The internet"
+msgstr "อินเทอร์เน็ต"
+
+msgid "The system and its apps return to how they were then, and the computer restarts. Your own files stay as they are, and you can undo this step. Save your work first."
+msgstr "ระบบและแอปจะกลับไปเป็นเหมือนตอนนั้น แล้วเครื่องจะรีสตาร์ท ไฟล์ของคุณจะไม่เปลี่ยน และยกเลิกขั้นตอนนี้ได้ภายหลัง บันทึกงานของคุณก่อน"
+
+msgid "The system remembers its state before every update. The first one will show here."
+msgstr "ระบบจะจดจำสถานะก่อนอัปเดตทุกครั้ง รายการแรกจะแสดงที่นี่"
+
+msgid "The whole system"
+msgstr "ทั้งระบบ"
+
+msgid "There is no connection to the store. Check your internet."
+msgstr "เชื่อมต่อกับร้านค้าไม่ได้ ตรวจสอบอินเทอร์เน็ตของคุณ"
+
+msgid "There is not enough free space on the disk."
+msgstr "พื้นที่ว่างในดิสก์ไม่พอ"
+
+msgid "These parts of the system need it and would be removed as well: %1"
+msgstr "ส่วนเหล่านี้ของระบบต้องใช้แอปนี้และจะถูกลบไปด้วย: %1"
+
+msgid "This file can't be installed: it is damaged or not an app."
+msgstr "ติดตั้งไฟล์นี้ไม่ได้: ไฟล์เสียหายหรือไม่ใช่แอป"
+
+msgid "This file doesn't come from the store, so nobody has checked it. Only install it if you trust the place where you got it."
+msgstr "ไฟล์นี้ไม่ได้มาจากร้านค้า จึงไม่มีใครตรวจสอบ ติดตั้งเมื่อคุณเชื่อใจแหล่งที่ได้มาเท่านั้น"
+
+msgid "Tools"
+msgstr "เครื่องมือ"
+
+msgid "Try a word for what it should do, such as “photo editor”."
+msgstr "ลองพิมพ์สิ่งที่อยากให้แอปทำ เช่น “แต่งรูป”"
+
+msgid "Ubuntu's archive doesn't have this app at the moment. Look for updates, then try again."
+msgstr "ขณะนี้คลังของ Ubuntu ไม่มีแอปนี้ ให้ตรวจหาอัปเดตแล้วลองใหม่"
+
+msgid "Up to %1"
+msgstr "ไม่เกิน %1"
+
+msgid "Update all"
+msgstr "อัปเดตทั้งหมด"
+
+msgid "Updated"
+msgstr "อัปเดตเมื่อ"
+
+msgid "Updates"
+msgstr "อัปเดต"
+
+msgid "Updates are ready"
+msgstr "มีอัปเดตพร้อมติดตั้ง"
+
+msgid "Vector graphics"
+msgstr "กราฟิกเวกเตอร์"
+
+msgid "Version"
+msgstr "เวอร์ชัน"
+
+msgid "Version %1"
+msgstr "เวอร์ชัน %1"
+
+msgid "Version %1, %2"
+msgstr "เวอร์ชัน %1, %2"
+
+msgid "Version %1, by %2"
+msgstr "เวอร์ชัน %1 โดย %2"
+
+msgid "Version control"
+msgstr "ควบคุมเวอร์ชัน"
+
+msgid "Video and sound editing"
+msgstr "ตัดต่อวิดีโอและเสียง"
+
+msgid "Video calls"
+msgstr "วิดีโอคอล"
+
+msgid "Waiting"
+msgstr "รอคิว"
+
+msgid "Website"
+msgstr "เว็บไซต์"
+
+msgid "Websites"
+msgstr "ทำเว็บไซต์"
+
+msgid "What it can reach"
+msgstr "แอปนี้เข้าถึงอะไรได้"
+
+msgid "What it does"
+msgstr "แอปนี้ทำอะไร"
+
+msgid "What's new"
+msgstr "มีอะไรใหม่"
+
+msgid "Work"
+msgstr "ทำงาน"
+
+msgid "Works offline"
+msgstr "ใช้แบบออฟไลน์ได้"
+
+msgid "Writing"
+msgstr "งานเขียน"
+
+msgid "You can keep working. Don't switch the computer off."
+msgstr "ทำงานต่อได้ แต่อย่าปิดเครื่อง"
+
+msgid "Your desktop"
+msgstr "เดสก์ท็อปของคุณ"
+
+msgid "Your documents"
+msgstr "เอกสารของคุณ"
+
+msgid "Your downloads"
+msgstr "รายการดาวน์โหลดของคุณ"
+
+msgid "Your music"
+msgstr "เพลงของคุณ"
+
+msgid "Your pictures"
+msgstr "รูปภาพของคุณ"
+
+msgid "Your videos"
+msgstr "วิดีโอของคุณ"
+
+msgid "Only files that you open with it"
+msgstr "เฉพาะไฟล์ที่คุณเปิดด้วยแอปนี้"
+
+msgid "Parts of the system: %1."
+msgstr "ส่วนประกอบของระบบ: %1"

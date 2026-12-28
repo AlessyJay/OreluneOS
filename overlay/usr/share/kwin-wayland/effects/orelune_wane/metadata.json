@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Category": "Appearance",
+        "Description": "Minimized windows become a small moon that wanes on its way to the dock",
+        "EnabledByDefault": true,
+        "Id": "orelune_wane",
+        "License": "GPL-3.0-or-later",
+        "Name": "Waning Moon"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

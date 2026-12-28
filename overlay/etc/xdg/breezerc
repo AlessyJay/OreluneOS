@@ -1,0 +1,13 @@
+[Common]
+ShadowSize=ShadowVeryLarge
+ShadowStrength=110
+OutlineEnabled=true
+
+[Windeco]
+TitleAlignment=AlignCenterFullWidth
+
+[Style]
+MenuOpacity=78
+ToolBarDrawItemSeparator=false
+DockWidgetDrawFrame=false
+SidePanelDrawFrame=false

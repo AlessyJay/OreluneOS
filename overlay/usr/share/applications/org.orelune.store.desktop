@@ -1,0 +1,31 @@
+[Desktop Entry]
+Type=Application
+Name=App Store
+Name[th]=ร้านแอป
+Name[ja]=アプリストア
+GenericName=Get, update and remove apps
+GenericName[th]=ติดตั้ง อัปเดต และลบแอป
+GenericName[ja]=アプリの入手、更新、削除
+Keywords=software;install;uninstall;program;update;discover;flathub;
+Keywords[th]=ซอฟต์แวร์;ติดตั้ง;โปรแกรม;แอป;อัปเดต;
+Keywords[ja]=ソフトウェア;インストール;プログラム;更新;
+Exec=orelune-store %u
+Icon=org.orelune.store
+Categories=Qt;KDE;System;PackageManager;
+MimeType=application/vnd.debian.binary-package;application/vnd.flatpak.ref;x-scheme-handler/appstream;x-scheme-handler/flatpak+https;
+DBusActivatable=false
+StartupNotify=true
+StartupWMClass=org.orelune.store
+Actions=updates;installed;
+
+[Desktop Action updates]
+Name=Updates
+Name[th]=อัปเดต
+Name[ja]=アップデート
+Exec=orelune-store --updates
+
+[Desktop Action installed]
+Name=Installed apps
+Name[th]=แอปที่ติดตั้งแล้ว
+Name[ja]=インストール済みのアプリ
+Exec=orelune-store --installed

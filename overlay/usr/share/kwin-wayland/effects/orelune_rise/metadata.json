@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows rise into moonlight when they open and set when they close",
+        "EnabledByDefault": true,
+        "Id": "orelune_rise",
+        "License": "GPL-3.0-or-later",
+        "Name": "Moonrise"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

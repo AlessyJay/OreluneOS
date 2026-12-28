@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.orelune.launcher",
+        "Name": "Apps",
+        "Description": "Search and start apps",
+        "Icon": "orelune-apps",
+        "Category": "Application Launchers",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [ "org.kde.plasma.launchermenu" ]
+}

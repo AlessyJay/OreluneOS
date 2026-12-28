@@ -1,0 +1,7 @@
+module org.orelune.login
+Clock 1.0 Clock.qml
+SessionManagementScreen 1.0 SessionManagementScreen.qml
+ActionButton 1.0 ActionButton.qml
+SecretPill 1.0 SecretPill.qml
+TextPill 1.0 TextPill.qml
+GoButton 1.0 GoButton.qml

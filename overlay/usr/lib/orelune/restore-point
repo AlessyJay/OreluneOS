@@ -1,0 +1,107 @@
+#!/bin/bash
+# Restore points: the system as it was before an update. Making one takes a moment, because Btrfs only stores what changes afterwards.
+# People's own files (/home), the logs and apps from Flathub are separate subvolumes, so going back leaves them alone.
+#   create update|hand   makes one. "update" is for apt: skipped when the newest is less than an hour old
+#   go-back ID           ID becomes the system from the next start on. What is in use now becomes a restore point itself
+#   remove ID
+#   settle               run at the start when one was chosen in the start menu: keeps it
+# The list for the start menu and for the App Store is restore-points.cfg, beside grub.cfg
+set -euo pipefail
+KEEP=6
+say() { echo "restore-point: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || say "needs root"
+[ -d /run/systemd/system ] || exit 0 # the installer's own packages
+place=$(findmnt -no SOURCE /)
+case $place in
+*"[/@"*) ;;
+*) [ "${1:-}" != create ] || exit 0; say "this system is not on Btrfs" ;;
+esac
+# One at a time, and what is mounted here is seen by nobody else
+if [ -z "${RESTORE_POINT_INSIDE:-}" ]; then
+	RESTORE_POINT_INSIDE=1 exec flock /run/orelune-restore-point.lock unshare --mount "$0" "$@"
+fi
+disk=${place%%\[*} now=${place#*\[/}; now=${now%]} # /dev/sda2 and @
+top=/run/orelune-disk all=$top/@snapshots kernels=$top/@kernels
+mkdir -p "$top"; mount -o subvolid=5 "$disk" "$top"; mkdir -p "$all"
+own_boot= ; ! mountpoint -q /boot || own_boot=1 # with disk encryption the kernels lie outside, where the start menu can read them
+
+list() { ls "$all" | grep -E '^[0-9]{4}(-[0-9]{2}){2}_[0-9]{2}(-[0-9]{2}){2}_(update|hand|back)$' || true; }
+known() { [ -n "$1" ] && list | grep -qxF -- "$1" || say "there is no restore point \"$1\""; }
+seconds() { local d=${1%_*}; date -d "${d%_*} $(tr - : <<< "${d#*_}")" +%s; }
+fresh() { local id; id=$(date +%F_%H-%M-%S)_$1; [ ! -e "$all/$id" ] || { sleep 1; id=$(date +%F_%H-%M-%S)_$1; }; echo "$id"; }
+erase() { btrfs -q subvolume delete "$all/$1"; }
+
+save_kernels() { # the ones every restore point needs, once each
+	[ -n "$own_boot" ] || return 0
+	mkdir -p "$kernels"; cp -u /boot/{vmlinuz,initrd.img}-* "$kernels/"
+	local file
+	for file in "$kernels"/*; do
+		ls -d "$all"/*/usr/lib/modules/"${file#*/vmlinuz-}" "$all"/*/usr/lib/modules/"${file#*/initrd.img-}" > /dev/null 2>&1 || rm -f "$file"
+	done
+}
+fit_kernels() { # /boot gets exactly the kernels that the system in @ has modules for
+	[ -n "$own_boot" ] || return 0
+	local file version
+	for file in "$kernels"/{vmlinuz,initrd.img}-*; do
+		version=${file##*/}; version=${version#vmlinuz-}; version=${version#initrd.img-}
+		if [ -d "$top/@/usr/lib/modules/$version" ]; then cp -u "$file" /boot/; else rm -f "/boot/${file##*/}"; fi
+	done
+	update-grub
+	sed -i -E 's#subvol=@snapshots/[^ ]+#subvol=@#' /boot/grub/grub.cfg # until the restart, this system still runs from its restore point
+}
+tidy() {
+	local id free size
+	list | head -n "-$KEEP" | while read -r id; do erase "$id"; done
+	while [ "$(list | wc -l)" -gt 1 ]; do # a full disk is worse than a short list
+		read -r free size < <(df -B1 --output=avail,size "$top" | tail -1)
+		[ $((free * 10)) -lt "$size" ] || break
+		erase "$(list | head -1)"; btrfs subvolume sync "$top" > /dev/null
+	done
+}
+menu() {
+	local file=$top/@/boot/grub/restore-points.cfg id kernel root uuid path title
+	[ -z "$own_boot" ] || file=/boot/grub/restore-points.cfg
+	root=$(grep -oE '\broot=[^ ]+' /proc/cmdline | head -1); uuid=$(findmnt -no UUID "$([ -n "$own_boot" ] && echo /boot || echo /)")
+	! [ -r /etc/default/locale ] || . /etc/default/locale
+	title=$(LANGUAGE='' LANG=${LANG:-C} TEXTDOMAIN=orelune gettext "Go back to an earlier state")
+	{
+		list | sed 's/^/# /'
+		echo "submenu \"$title\" {"
+		list | sort -r | while read -r id; do
+			kernel=$(ls -v "$all/$id/usr/lib/modules" | tail -1) path=/@snapshots/$id/boot
+			if [ -n "$own_boot" ]; then path=; [ -f "/boot/vmlinuz-$kernel" ] || continue; fi # still reachable from the App Store
+			echo "	menuentry \"$(date -d "@$(seconds "$id")" '+%F  %H:%M')\" {
+		load_video; gfxmode \$linux_gfx_mode; insmod gzio; insmod part_gpt; insmod btrfs
+		search --no-floppy --fs-uuid --set=root $uuid
+		linux $path/vmlinuz-$kernel $root ro rootflags=subvol=@snapshots/$id quiet splash orelune.restore=$id
+		initrd $path/initrd.img-$kernel
+	}"
+		done
+		echo "}"
+	} > "$file.new"
+	mv "$file.new" "$file"
+}
+
+case ${1:-} in
+create)
+	case ${2:-} in update | hand) ;; *) say "create update or create hand" ;; esac
+	newest=$(list | tail -1)
+	[ "$2" = hand ] || [ -z "$newest" ] || [ $(($(date +%s) - $(seconds "$newest"))) -ge 3600 ] || exit 0
+	btrfs -q subvolume snapshot "$top/$now" "$all/$(fresh "$2")"
+	tidy; save_kernels; menu ;;
+remove) known "${2:-}"; erase "$2"; save_kernels; menu ;;
+go-back)
+	known "${2:-}"; [ "$now" = @ ] || say "restart first"
+	btrfs -q subvolume snapshot "$all/$2" "$top/@next"
+	old=$all/$(fresh back)
+	mv "$top/@" "$old" # the running system keeps working from there
+	mv "$top/@next" "$top/@" || { mv "$old" "$top/@"; say "could not go back, nothing was changed"; }
+	save_kernels; fit_kernels; menu ;;
+settle)
+	id=${now#@snapshots/}; known "$id"
+	mv "$top/@" "$all/$(fresh back)"
+	mv "$top/$now" "$top/@"
+	btrfs -q subvolume snapshot "$top/@" "$all/$id"
+	save_kernels; fit_kernels; menu ;;
+*) say "create, go-back, remove or settle" ;;
+esac
