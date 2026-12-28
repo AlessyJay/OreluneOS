@@ -276,7 +276,7 @@ If you can help with one of these, please [open an issue](https://github.com/Ale
 
 - [ ] First start on real computers: a desktop and a laptop
 - [ ] An update source for our own parts (built and tested, not open yet)
-- [ ] A download, with a privacy notice
+- [ ] A download
 - [ ] Thai and Japanese read by native speakers
 - [ ] A real Windows next to it, large screens and several screens
 
@@ -307,7 +307,7 @@ OreluneOS doesn’t start from zero. Ubuntu brings the kernel, the drivers and t
 
 **Can I use it on the internet?** Yes. What faces the internet is Ubuntu’s and Mozilla’s and updates itself every day. Our own parts are new, and nobody from outside has checked them yet.
 
-**Does it send anything about me?** There is no account and no tracking by us. The App Store loads lists from Flathub, ratings from GNOME’s rating server, and an app’s pictures when you open its page. As with every website, those servers see your internet address.
+**Does it send anything about me?** Nothing to us: there is no account and no tracking. For updates and apps it contacts Ubuntu, Mozilla, Flathub and a few others. [PRIVACY.md](PRIVACY.md) names every one of them, and says when.
 
 </details>
 
