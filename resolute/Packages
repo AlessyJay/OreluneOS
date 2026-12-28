@@ -1,0 +1,19 @@
+Package: orelune-desktop
+Version: 0.1.20261228.1445
+Architecture: amd64
+Protected: yes
+Maintainer: OreluneOS
+Installed-Size: 9820
+Depends: libappstream5 (>= 1.0.0), libappstreamqt3 (>= 1.1.2), libc6 (>= 2.34), libepoxy0 (>= 1.0), libflatpak0 (>= 1.15.6), libglib2.0-0t64 (>= 2.32.0), libkdecorations3-6 (>= 4:6.4.90), libkf6colorscheme6 (>= 6.20.0), libkf6configcore6 (>= 6.0.0), libkf6configgui6 (>= 6.0.0), libkf6coreaddons6 (>= 6.0.0), libkf6dbusaddons6 (>= 6.0.0), libkf6guiaddons6 (>= 6.0.0), libkf6i18n6 (>= 6.0.0), libkf6i18nqml6 (>= 6.24.0), libkf6iconthemes6 (>= 6.3.0), libkf6notifications6 (>= 6.0.0), libkf6style6 (>= 6.0.0), libkf6windowsystem6 (>= 6.0.0), libkirigamiplatform6 (>= 6.0.0), libkwin6 (>= 4:6.6.7), libpackagekitqt6-2 (>= 1.1.1), libplasma7 (>= 6.1.0), libqt6core6t64 (>= 6.10.2), libqt6dbus6 (>= 6.4.0), libqt6gui6 (>= 6.9.1), libqt6network6 (>= 6.7.2), libqt6qml6 (>= 6.10.2), libqt6quick6 (>= 6.6.0), libqt6quickcontrols2-6 (>= 6.6.0), libqt6widgets6 (>= 6.1.2), libstdc++6 (>= 11), qt6-declarative-private-abi (= 6.10.2), kwin-wayland (>= 4:6.6.7)
+Recommends: linux-generic, initramfs-tools, grub-efi-amd64, grub-efi-amd64-signed, shim-signed, grub-pc-bin, os-prober, efibootmgr, apparmor, thermald, locales, language-selector-common, sudo, polkitd, dbus-user-session, systemd-resolved, unattended-upgrades, ufw, plasma-firewall, ubuntu-drivers-common, software-properties-qt, pyqt6-dev-tools, fwupd, fprintd, libpam-fprintd, bolt, xdg-utils, desktop-file-utils, fwupd-signed, secureboot-db, power-profiles-daemon, unzip, 7zip, curl, ca-certificates, bash-completion, nano, network-manager, dnsmasq-base, iptables, netplan.io, wpasupplicant, wireless-regdb, bluez, cups, cups-pk-helper, avahi-daemon, system-config-printer-common, ipp-usb, printer-driver-gutenprint, printer-driver-hpcups, printer-driver-brlaser, printer-driver-splix, openprinting-ppds, sane-airscan, modemmanager, usb-modeswitch, mobile-broadband-provider-info, packagekit, appstream, apt-config-icons, apt-config-icons-large, flatpak, steam-devices, libappstreamqt3, libflatpak0, libpackagekitqt6-2, pipewire, pipewire-alsa, pipewire-pulse, wireplumber, libspa-0.2-bluetooth, rtkit, alsa-ucm-conf, alsa-utils, firmware-sof-signed, mesa-vulkan-drivers, libgl1-mesa-dri, va-driver-all, xwayland, plasma-desktop, plasma-workspace, plasma-session-wayland, kwin-wayland, sddm, sddm-theme-breeze, kde-config-sddm, kde-config-screenlocker, kde-config-gtk-style, breeze-gtk-theme, appmenu-gtk3-module, plasma-nm, plasma-pa, powerdevil, bluedevil, kscreen, kinfocenter, systemsettings, plasma-systemmonitor, kmenuedit, libpam-kwallet5, xdg-desktop-portal-gtk, ffmpegthumbs, kdegraphics-thumbnailers, print-manager, plasma-thunderbolt, qt6-image-formats-plugins, libheif-plugin-libde265, xdg-desktop-portal-kde, kio-extras, udisks2, upower, plymouth, plymouth-theme-breeze, plymouth-label, dolphin, firefox, konsole, kate, ark, gwenview, okular, kcalc, kde-spectacle, haruna, elisa, skanpage, partitionmanager, libreoffice-writer, libreoffice-calc, libreoffice-impress, libreoffice-kf6, libreoffice-style-breeze, orca, speech-dispatcher, speech-dispatcher-espeak-ng, fonts-noto-core, fonts-noto-cjk, fonts-noto-mono, fonts-noto-color-emoji, fonts-hack, fonts-inter-variable, fonts-manrope, fonts-liberation, fonts-crosextra-carlito, fonts-crosextra-caladea, rsync, cryptsetup, cryptsetup-initramfs, btrfs-progs, xfsprogs, dosfstools, exfatprogs, ntfs-3g
+Filename: ./orelune-desktop_0.1.20261228.1445_amd64.deb
+Size: 5184150
+MD5sum: 51e34d500dd6bc213155193f5d7d4c38
+SHA1: 7e850cd5bda97fa4983557838b44e8e2e709cd27
+SHA256: e44c35499f59339177fddc67edbae0645148921eb75e5b14df239db6fc677ce5
+Section: metapackages
+Priority: optional
+Description: OreluneOS itself
+ The look, the App Store, the Control Center, restore points and the settings
+ that make Ubuntu OreluneOS.
+

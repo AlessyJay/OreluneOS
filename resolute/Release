@@ -1,0 +1,10 @@
+Origin: OreluneOS
+Label: OreluneOS
+Suite: resolute
+Codename: resolute
+Architectures: amd64
+Date: Mon, 28 Dec 2026 15:12:45 UTC
+Acquire-By-Hash: yes
+SHA256:
+ 96cad4ae6f21d9041cc50b277334997dd7cb872c1ea48af954d2694a87a17668 3855 Packages
+ ce9d038a381371afa2e70bded295d24ffa1a463e21ee42560a8effb755118cc6 1790 Packages.gz
