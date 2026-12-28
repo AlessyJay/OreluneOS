@@ -16,6 +16,7 @@ export GPG_TTY; GPG_TTY=$(tty) || true # where gpg asks for the password
 if [ "${1:-}" = key ]; then
 	mkdir -p -m 700 "$GNUPGHOME"
 	[ -z "$(gpg -K)" ] && [ ! -e "$public" ] || say "there is a key already"
+	echo "pinentry-timeout 3600" > "$GNUPGHOME/gpg-agent.conf"; gpgconf --kill gpg-agent # else the password window closes after a minute
 	gpg --quick-gen-key "$NAME updates" ed25519 sign never
 	gpg --armor --export > "$public"
 	echo "Copy the folder $GNUPGHOME to a USB stick now: without it no computer with $NAME takes our updates any more."
